@@ -24,125 +24,125 @@ interface InsightPanelProps {
 }
 
 const TOPICS = [
-  { key: 'overview',     label: '命格', labelVi: 'Mệnh' },
-  { key: 'love',        label: '感情', labelVi: 'Tình' },
-  { key: 'career',      label: '事业', labelVi: 'Nghiệp' },
-  { key: 'wealth',      label: '财运', labelVi: 'Tài' },
-  { key: 'health',      label: '健康', labelVi: 'Khỏe' },
-  { key: 'personality', label: '性格', labelVi: 'Tính' },
+  { key: 'overview',     label: 'Mệnh', labelVi: 'Mệnh' },
+  { key: 'love',        label: 'Tình', labelVi: 'Tình' },
+  { key: 'career',      label: 'Nghiệp', labelVi: 'Nghiệp' },
+  { key: 'wealth',      label: 'Tài', labelVi: 'Tài' },
+  { key: 'health',      label: 'Khỏe', labelVi: 'Khỏe' },
+  { key: 'personality', label: 'Tính', labelVi: 'Tính' },
 ] as const;
 
 const TOPIC_PROMPTS: Record<string, string> = {
-  overview: `请生成命格总览，按以下结构输出：
+  overview: `Hãy lập tổng quan mệnh cục theo cấu trúc sau:
 
-**【命格定性】**
-用一句话概括这个命盘的核心格局与命主气质。
+**【Định tính mệnh cục】**
+Một câu tóm tắt cách cục cốt lõi và khí chất mệnh chủ.
 
-**【主星解读】**
-命宫主星的核心特质，引用倪海厦原话或观点。
+**【Luận giải chủ tinh】**
+Đặc tính cốt lõi của chủ tinh Mệnh Cung, có thể dẫn quan điểm theo hệ thống Nghê Hải Hạ.
 
-**【三方四正】**
-财、官、迁三宫的联动分析及整体格局。
+**【Tam Phương Tứ Chính】**
+Phân tích liên động Tài - Quan - Di và cách cục tổng thể.
 
-**【当前大限】**
-当下大限运势方向与最值得关注的事项。
+**【Đại Hạn hiện tại】**
+Hướng vận hạn hiện tại và điểm cần chú ý nhất.
 
-**【优势与注意】**
-命盘天赋优势，以及需要注意的风险或功课。`,
+**【Ưu thế và lưu ý】**
+Ưu thế bẩm sinh và rủi ro/bài học cần lưu ý.`,
 
-  love: `请深度分析感情婚姻运，按以下结构输出：
+  love: `Hãy phân tích sâu vận tình cảm hôn nhân theo cấu trúc sau:
 
-**【感情格局】**
-一句话定性感情命格。
+**【Cách cục tình cảm】**
+Một câu định tính cách cục tình cảm.
 
-**【夫妻宫分析】**
-夫妻宫主星、四化，以及倪海厦体系的具体解读。
+**【Phân tích Phu Thê Cung】**
+Chủ tinh, tứ hóa tại Phu Thê Cung và luận giải theo hệ Nghê Hải Hạ.
 
-**【三方联动】**
-相关宫位对感情的影响。
+**【Liên động tam phương】**
+Ảnh hưởng từ các cung liên quan đến tình cảm.
 
-**【当前大限感情运】**
-当下10年感情走向与关键节点。
+**【Vận tình cảm Đại Hạn hiện tại】**
+Xu hướng 10 năm hiện tại và các mốc quan trọng.
 
-**【实际建议】**
-具体可行的感情建议。`,
+**【Gợi ý thực tế】**
+Lời khuyên cụ thể, khả thi.`,
 
-  career: `请深度分析事业运，按以下结构输出：
+  career: `Hãy phân tích sâu vận sự nghiệp theo cấu trúc sau:
 
-**【事业格局】**
-一句话定性事业命格，宜任职或宜创业。
+**【Cách cục sự nghiệp】**
+Một câu định tính, phù hợp làm thuê hay tự lập.
 
-**【官禄宫分析】**
-官禄宫主星、四化，以及倪师对这种配置的判断。
+**【Phân tích Quan Lộc Cung】**
+Chủ tinh, tứ hóa tại Quan Lộc Cung và nhận định theo hệ Nghê Hải Hạ.
 
-**【财帛宫联动】**
-财运与事业的关系，财路来源分析。
+**【Liên động Tài Bạch Cung】**
+Mối quan hệ tài - nghiệp, nguồn tài lộ.
 
-**【当前大限事业运】**
-当下10年事业走向。
+**【Vận sự nghiệp Đại Hạn hiện tại】**
+Xu hướng sự nghiệp 10 năm hiện tại.
 
-**【实际建议】**
-适合的方向、行业与策略。`,
+**【Gợi ý thực tế】**
+Hướng đi, ngành nghề và chiến lược phù hợp.`,
 
-  wealth: `请深度分析财运，按以下结构输出：
+  wealth: `Hãy phân tích sâu vận tài theo cấu trúc sau:
 
-**【财运格局】**
-一句话定性财运模式，是主动财还是被动财。
+**【Cách cục tài vận】**
+Một câu định tính: chủ động tài hay thụ động tài.
 
-**【财帛宫分析】**
-财帛宫主星、四化，财富来源与流动模式。
+**【Phân tích Tài Bạch Cung】**
+Chủ tinh, tứ hóa, nguồn và dòng chảy tài chính.
 
-**【田宅宫（财库）】**
-积蓄能力与不动产运势分析。
+**【Điền Trạch Cung (kho tài)】**
+Khả năng tích lũy và vận bất động sản.
 
-**【当前大限财运】**
-当下财运走向与注意事项。
+**【Vận tài Đại Hạn hiện tại】**
+Xu hướng và điểm cần lưu ý.
 
-**【理财建议】**
-具体的财务建议。`,
+**【Gợi ý quản lý tài chính】**
+Lời khuyên cụ thể.`,
 
-  health: `请分析健康运势，按以下结构输出：
+  health: `Hãy phân tích vận sức khỏe theo cấu trúc sau:
 
-**【疾厄宫主星】**
-疾厄宫星曜与健康含义。
+**【Chủ tinh Tật Ách Cung】**
+Ý nghĩa sức khỏe của các sao tại Tật Ách Cung.
 
-**【主要风险】**
-结合倪海厦子午流注理论，分析主要健康隐患与需关注的部位。
+**【Rủi ro chính】**
+Kết hợp lý luận Tử Ngọ Lưu Chú theo Nghê Hải Hạ, nêu bộ phận/cơ quan cần chú ý.
 
-**【大限健康走势】**
-当下健康趋势与关键时间段。
+**【Xu hướng sức khỏe Đại Hạn】**
+Xu hướng hiện tại và giai đoạn cần chú ý.
 
-**【预防建议】**
-具体注意事项与养生方向。`,
+**【Gợi ý phòng ngừa】**
+Lưu ý và hướng dưỡng sinh cụ thể.`,
 
-  personality: `请深度解析性格特质，按以下结构输出：
+  personality: `Hãy phân tích sâu đặc tính tính cách theo cấu trúc sau:
 
-**【命宫主星性格】**
-命宫主星的核心性格特质，引用倪师原话。
+**【Tính cách từ Mệnh Cung】**
+Đặc tính cốt lõi từ chủ tinh Mệnh Cung, có thể dẫn quan điểm Nghê Hải Hạ.
 
-**【三方性格综合】**
-财、官、迁三宫对性格的影响，全貌描绘。
+**【Tổng hợp Tam Phương】**
+Ảnh hưởng từ Tài - Quan - Di lên tính cách tổng thể.
 
-**【人际关系模式】**
-与他人互动方式、待人处世风格。
+**【Mô thức quan hệ】**
+Cách tương tác, xử thế với người khác.
 
-**【优势与人生课题】**
-天赋优势，以及需要面对的人生功课。`,
+**【Ưu thế và bài học cuộc đời】**
+Thiên phú và bài học cần đối diện.`,
 };
 
 const PALACE_ROLES: Record<string, string> = {
-  '命宫':   '自我、性格、先天格局',
-  '兄弟宫': '兄弟关系、合伙人',
-  '夫妻宫': '感情关系、婚姻状态',
-  '子女宫': '子女缘分、下属关系',
-  '财帛宫': '财运来源、收入方式',
-  '疾厄宫': '身体健康、意外',
-  '迁移宫': '外出机遇、人际格局',
-  '交友宫': '朋友圈、贵人、小人',
-  '官禄宫': '事业成就、社会地位',
-  '田宅宫': '不动产、家庭环境',
-  '福德宫': '精神享受、内心福分',
-  '父母宫': '父母关系、文书契约',
+  'Mệnh Cung': 'Bản ngã, tính cách, cách cục bẩm sinh',
+  'Huynh Đệ Cung': 'Huynh đệ, đồng nghiệp, đối tác',
+  'Phu Thê Cung': 'Tình cảm, hôn nhân',
+  'Tử Nữ Cung': 'Tử tức, thuộc hạ, sáng tạo',
+  'Tài Bạch Cung': 'Nguồn tài, cách kiếm tiền',
+  'Tật Ách Cung': 'Sức khỏe, tai họa',
+  'Thiên Di Cung': 'Cơ hội bên ngoài, quan hệ xã hội',
+  'Nô Bộc Cung': 'Bạn bè, quý nhân, tiểu nhân',
+  'Quan Lộc Cung': 'Sự nghiệp, địa vị xã hội',
+  'Điền Trạch Cung': 'Bất động sản, môi trường gia đình',
+  'Phúc Đức Cung': 'Tinh thần, phúc đức nội tâm',
+  'Phụ Mẫu Cung': 'Cha mẹ, giấy tờ khế ước',
 };
 
 /** Render AI markdown: **【Title】** → gold header, **bold** → strong */
@@ -207,7 +207,7 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
     }
   }, [messages]);
 
-  // Auto-generate 命格总览 on mount
+  // Auto-generate tổng quan mệnh cục on mount
   useEffect(() => {
     if (autoLoaded.current) return;
     autoLoaded.current = true;
@@ -221,57 +221,59 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
 
     const majorStars = selectedPalace.stars.filter(s => s.type === 'major');
     const starDesc = majorStars.length > 0
-      ? majorStars.map(s => `${s.name}${s.siHua ? '化' + s.siHua : ''}`).join('、')
-      : '空宫（借对宫）';
-    const role = PALACE_ROLES[selectedPalace.name] ?? '';
+      ? majorStars.map(s => `${s.name}${s.siHua ? ' hóa ' + s.siHua : ''}`).join('、')
+      : 'Vô chính diệu (mượn đối cung)';
+    const role = PALACE_ROLES[selectedPalace.name] || selectedPalace.name;
 
-    const prompt = `请重点分析【${selectedPalace.name}】（主管：${role}），该宫主星为${starDesc}，按以下结构输出：
+    const prompt = `Hãy phân tích trọng tâm 【${selectedPalace.name}】 (chủ quản: ${role}), chủ tinh tại cung là ${starDesc}, theo cấu trúc:
 
-**【宫位定性】**
-${selectedPalace.name}在命盘中的意义，以及这种星曜配置的整体判断。
+**【Định tính cung vị】**
+Ý nghĩa của ${selectedPalace.name} trong mệnh bàn và nhận định tổng thể cấu hình sao này.
 
-**【主星解读】**
-主星在此宫的倪海厦体系解读，引用具体观点。
+**【Luận giải chủ tinh】**
+Luận giải theo hệ Nghê Hải Hạ cho chủ tinh tại cung này, có thể trích quan điểm cụ thể.
 
-**【三方四正联动】**
-三方四正宫位对此宫的影响。
+**【Liên động Tam Phương Tứ Chính】**
+Ảnh hưởng từ các cung tam phương tứ chính.
 
-**【实际建议】**
-基于此宫的具体建议。`;
+**【Gợi ý thực tế】**
+Lời khuyên cụ thể dựa trên cung này.`;
 
     sendMessage(prompt, true);
   }, [selectedPalace]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // 注入四化飞化分析
+  // 
   useEffect(() => {
     if (!selectedSiHua) return;
     const key = `${selectedSiHua.starName}-${selectedSiHua.siHua}-${selectedSiHua.view}`;
     if (key === lastSiHuaKey.current) return;
     lastSiHuaKey.current = key;
 
-    // 找出该星所在宫位
+    // 
     const palaceOfStar = chart.palaces.find(p =>
       p.stars.some(s => s.name === selectedSiHua.starName)
     );
-    const palaceName = palaceOfStar?.name ?? '未知宫位';
-    const viewLabel = selectedSiHua.view === 'daxian' ? '大限' : '流年';
+    const palaceName = palaceOfStar?.name ?? 'cung chưa xác định';
+    const viewLabel = selectedSiHua.view === 'daxian' ? 'Đại Hạn' : 'Lưu Niên';
+    const siHuaVi: Record<string, string> = { 'Lộc': 'Lộc', 'Quyền': 'Quyền', 'Khoa': 'Khoa', 'Kỵ': 'Kỵ' };
+    const siHuaText = siHuaVi[selectedSiHua.siHua] || selectedSiHua.siHua;
 
-    const prompt = `请分析【${viewLabel}${selectedSiHua.starName}化${selectedSiHua.siHua}】的飞化影响，按以下结构输出：
+    const prompt = `Hãy phân tích ảnh hưởng phi hóa của 【${viewLabel} ${selectedSiHua.starName} hóa ${siHuaText}】 theo cấu trúc:
 
-**【化${selectedSiHua.siHua}基本含义】**
-化${selectedSiHua.siHua}在倪海厦体系中的核心含义，以及${selectedSiHua.starName}化${selectedSiHua.siHua}的特殊含义。
+**【Ý nghĩa cơ bản của Hóa ${siHuaText}】**
+Ý nghĩa cốt lõi của Hóa ${siHuaText} trong hệ Nghê Hải Hạ, và ý nghĩa đặc thù của ${selectedSiHua.starName} hóa ${siHuaText}.
 
-**【落宫影响】**
-${selectedSiHua.starName}化${selectedSiHua.siHua}落在【${palaceName}】，该宫主管的领域受到何种影响，倪师如何解读。
+**【Ảnh hưởng tại cung rơi】**
+${selectedSiHua.starName} hóa ${siHuaText} rơi tại 【${palaceName}】, lĩnh vực cung này chịu ảnh hưởng gì, luận giải theo Nghê sư.
 
-**【三方四正飞化路径】**
-化${selectedSiHua.siHua}入${palaceName}后，对其三方四正（对宫、两个三合宫）的联动影响。
+**【Đường phi hóa Tam Phương Tứ Chính】**
+Liên động tới đối cung và hai cung tam hợp sau khi Hóa ${siHuaText} nhập ${palaceName}.
 
-**【当前运势影响】**
-在${viewLabel}时间维度下，此化${selectedSiHua.siHua}对命主近期运势的具体影响。
+**【Ảnh hưởng vận hạn hiện tại】**
+Trong chiều thời gian ${viewLabel}, Hóa ${siHuaText} này ảnh hưởng cụ thể ra sao đến vận mệnh gần đây.
 
-**【实际建议】**
-基于此四化的具体可操作建议。`;
+**【Gợi ý thực tế】**
+Khuyến nghị cụ thể, có thể hành động dựa trên tứ hóa này.`;
 
     sendMessage(prompt, true);
   }, [selectedSiHua]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -284,8 +286,8 @@ ${selectedSiHua.starName}化${selectedSiHua.siHua}落在【${palaceName}】，�
         body: JSON.stringify({ chart, messages: apiMessages, lang }),
       });
       if (res.status === 404) throw new Error('api-missing');
-      if (!res.ok) throw new Error('请求失败');
-      if (!res.body) throw new Error('无响应流');
+      if (!res.ok) throw new Error('Yêu cầu thất bại');
+      if (!res.body) throw new Error('Không có luồng phản hồi');
 
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
@@ -318,7 +320,7 @@ ${selectedSiHua.starName}化${selectedSiHua.siHua}落在【${palaceName}】，�
       }
     } catch (e) {
       const missing = e instanceof Error && e.message === 'api-missing';
-      setMessages(prev => [...prev, { role: 'assistant', content: missing ? '开源版不含 AI 解读接口（/api/interpret），需要你自己实现后才能用，详见 README「快速开始」。排盘本身不需要任何 API Key。' : '解读失败，请稍后重试。' }]);
+      setMessages(prev => [...prev, { role: 'assistant', content: missing ? 'Chưa có API luận giải (/api/interpret). Hệ thống đang ở chế độ rule-based; có thể cấu hình Gemini ở PR6.' : 'Luận giải thất bại, vui lòng thử lại sau.' }]);
     } finally {
       setLoading(false);
       loadingRef.current = false;
@@ -387,7 +389,7 @@ ${selectedSiHua.starName}化${selectedSiHua.siHua}落在【${palaceName}】，�
           <div className="flex flex-col items-center justify-center h-full text-center">
             <div className="text-4xl mb-3" style={{ color: 'var(--t-gold)', opacity: 0.1 }}>✦</div>
             <p className="text-[10px] animate-pulse" style={{ color: 'var(--t-faint)' }}>
-              {t('Đang lập luận giải mệnh bàn…', '命格解读生成中…')}
+                {t('Đang lập luận giải mệnh bàn…', 'Đang lập luận giải mệnh bàn…')}
             </p>
           </div>
         )}
@@ -431,7 +433,7 @@ ${selectedSiHua.starName}化${selectedSiHua.siHua}落在【${palaceName}】，�
                   style={{ color: 'var(--t-faint)' }}
                 >
                   <span style={{ color: 'var(--t-gold)', opacity: 0.4 }}>✦</span>
-                  {t('Luận giải Mệnh Lý', '命理解读')}
+                  {t('Luận giải Mệnh Lý', 'Luận giải Mệnh Lý')}
                 </div>
                 <AiContent text={msg.content} streaming={loading && isLastMsg} />
               </motion.div>
@@ -448,7 +450,7 @@ ${selectedSiHua.starName}化${selectedSiHua.siHua}落在【${palaceName}】，�
             value={input}
             onChange={e => setInput(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && !e.shiftKey && handleSend()}
-            placeholder={t('Hỏi tiếp, vd: Năm nay có nên đổi việc?', '继续追问，如：今年适合换工作吗？')}
+              placeholder={t('Hỏi tiếp, vd: Năm nay có nên đổi việc?', 'Hỏi tiếp, vd: Năm nay có nên đổi việc?')}
             disabled={loading}
             className="flex-1 rounded-lg px-3 py-2 text-[11px] focus:outline-none transition-colors"
             style={{
@@ -467,7 +469,7 @@ ${selectedSiHua.starName}化${selectedSiHua.siHua}落在【${palaceName}】，�
               color: 'var(--t-gold)',
             }}
           >
-            {loading ? '…' : t('Hỏi', '追问')}
+              {loading ? '…' : t('Hỏi', 'Hỏi')}
           </button>
         </div>
       </div>

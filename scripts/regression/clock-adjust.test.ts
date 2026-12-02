@@ -1,8 +1,8 @@
 /**
- * 回归：出生钟表时间平移（lib/ziwei/clock-adjust.ts）与海外时区的真太阳时（true-solar-time.ts 的 utcOffsetMinutes）。
+ * ：（lib/ziwei/clock-adjust.ts）Thái Dương（true-solar-time.ts  utcOffsetMinutes）。
  *
- *   · 平移方向：标准时间 = 钟表读数 −（当年实际偏移 − 标准偏移）；跨日不改（给 null）。
- *   · 国内不传 utcOffsetMinutes 与传 480 逐日结果一致；海外按出生地时区的中央经线做经度修正。
+ *   · ： =  −（ − ）；（ null）。
+ *   ·  utcOffsetMinutes  480 ；。
  */
 import { clockToStandardDelta, formatClock, shiftClock } from '../../lib/ziwei/clock-adjust';
 import { calculateTrueSolarTime } from '../../lib/ziwei/true-solar-time';
@@ -27,7 +27,7 @@ ok('时没填 → null', shiftClock({ clockHour: '', clockMinute: '0' }, -60) ==
 ok('平移 0 分钟 → null', shiftClock({ clockHour: '9', clockMinute: '0' }, 0) === null);
 ok('formatClock 补零', formatClock({ clockHour: '7', clockMinute: '5' }) === '07:05');
 
-// 国内：不传偏移 = 传 480，逐日抽查结果完全一致
+// ： =  480，
 let same = true;
 for (let m = 1; m <= 12; m++) {
   for (const d of [1, 15, 28]) {
@@ -37,7 +37,7 @@ for (let m = 1; m <= 12; m++) {
 }
 ok('国内不传 utcOffsetMinutes 与传 480 结果一致', same);
 
-// 海外：纽约（经度 -74.0，美东标准 -5:00，中央经线 -75°）→ 经度修正 (-74 − (-75)) × 4 = +4 分钟
+// ：（ -74.0， -5:00， -75°）→  (-74 − (-75)) × 4 = +4 
 const ny = calculateTrueSolarTime({ year: 1995, month: 1, day: 15, clockHour: 14, clockMinute: 0, longitude: -74, utcOffsetMinutes: -300 });
 ok('纽约经度修正 +4 分钟', Math.abs(ny.longitudeCorrectionMinutes - 4) < 1e-9);
 

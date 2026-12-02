@@ -2,26 +2,26 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// 公告版本号——以后想再弹新公告，改这里就行（旧版 key 失效，新版重新弹一次）
+// —— Phiên bản thông báo, (thay đổi key để hiển thị lại)
 const ANNOUNCEMENT_VERSION = '2026-05-01';
 const STORAGE_KEY = `announcement_seen_${ANNOUNCEMENT_VERSION}`;
 
 export default function AnnouncementModal() {
-  // 默认不开，client 端 useEffect 检查 localStorage 后立即决定是否弹出。
-  // 没看过 → 立即覆盖首页；看过 → 不再弹。
+  // Tránh lỗi hydration, chỉ sử dụng localStorage trong useEffect phía client.
+  // false → chưa quyết định; true → đã quyết định hiển thị hay không.
   const [open, setOpen] = useState(false);
-  const [decided, setDecided] = useState(false); // hydration 完成标志
+  const [decided, setDecided] = useState(false); 
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
       const seen = localStorage.getItem(STORAGE_KEY);
       if (!seen) setOpen(true);
-    } catch { /* localStorage 可能被禁，忽略 */ }
+    } catch { /* localStorage bị vô hiệu hóa, bỏ qua */ }
     setDecided(true);
   }, []);
 
-  // 公告打开时锁住 body 滚动，防止背后首页可滚（仪式感更强）
+  // Khóa cuộn trang body, (ngăn cuộn nền)
   useEffect(() => {
     if (typeof document === 'undefined') return;
     if (open) {
@@ -33,7 +33,7 @@ export default function AnnouncementModal() {
 
   const close = () => {
     setOpen(false);
-    try { localStorage.setItem(STORAGE_KEY, '1'); } catch { /* skip */ }
+    try { localStorage.setItem(STORAGE_KEY, '1'); } catch { /* bỏ qua */ }
   };
 
   if (!decided) return null;
@@ -46,7 +46,7 @@ export default function AnnouncementModal() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          // 不点击外部关闭——强制用户按"我知道了"按钮才能进入首页
+          // Lớp nền mờ —— "Cảm giác huyền bí"
           style={{
             position: 'fixed', inset: 0, zIndex: 9999,
             background: 'rgba(20,12,2,0.88)',
@@ -76,7 +76,7 @@ export default function AnnouncementModal() {
               fontFamily: '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif',
             }}
           >
-            {/* 顶部装饰 + 关闭按钮 */}
+            {/* Tiêu đề + Nút đóng */}
             <div style={{
               padding: '22px 28px 14px',
               borderBottom: '1px solid rgba(184,146,42,0.15)',
@@ -88,11 +88,11 @@ export default function AnnouncementModal() {
                 A LETTER TO USERS
               </div>
               <h2 style={{ fontSize: '19px', fontWeight: 700, color: '#3d2f10', letterSpacing: '0.08em', margin: 0 }}>
-                致正在使用这个平台的你
+                Gửi tới bạn, người đang sử dụng nền tảng này
               </h2>
               <button
                 onClick={close}
-                aria-label="关闭"
+                aria-label="Đóng"
                 style={{
                   position: 'absolute', top: '14px', right: '16px',
                   width: '28px', height: '28px',
@@ -106,7 +106,7 @@ export default function AnnouncementModal() {
               >×</button>
             </div>
 
-            {/* 限时免费 banner（最关键信息，置顶强调）*/}
+            {/* Banner ưu đãi (Nổi bật, thu hút) */}
             <div style={{
               margin: '14px 22px 0',
               padding: '12px 16px',
@@ -117,16 +117,16 @@ export default function AnnouncementModal() {
               textAlign: 'center',
             }}>
               <div style={{ fontSize: '10px', letterSpacing: '0.3em', color: '#c45a2d', marginBottom: '4px', fontWeight: 600 }}>
-                LIMITED TIME · 限时回馈
+                LIMITED TIME · ƯU ĐÃI CÓ HẠN
               </div>
               <div style={{ fontSize: '14px', color: '#8b3a1a', fontWeight: 600, lineHeight: 1.6 }}>
-                <span style={{ fontSize: '16px', color: '#c45a2d', fontWeight: 700 }}>5 月 1 日 — 5 月 8 日</span>
+                <span style={{ fontSize: '16px', color: '#c45a2d', fontWeight: 700 }}>Ngày 1 tháng 5 — Ngày 8 tháng 5</span>
                 <br />
-                平台全部功能 + AI 提问 全部免费开放
+                Toàn bộ tính năng nền tảng + Đặt câu hỏi AI đều được mở miễn phí
               </div>
             </div>
 
-            {/* 正文（可滚动）*/}
+            {/* Nội dung chính (Cuộn được) */}
             <div style={{
               padding: '18px 28px 24px',
               overflowY: 'auto',
@@ -136,13 +136,13 @@ export default function AnnouncementModal() {
               flex: 1,
             }}>
               <p style={{ margin: '0 0 12px' }}>
-                说实话，我真的没想到会有这么大的流量。
+                Thú thực, tôi thực sự không ngờ lại có lượng truy cập lớn đến vậy.
               </p>
               <p style={{ margin: '0 0 12px' }}>
-                最开始做这个平台，我的初心其实很简单：在 AI 时代，把倪师这套原本复杂、门槛很高的体系，尽量做得更简单、更高效、更容易理解。
+                Khi bắt đầu xây dựng nền tảng này, sơ tâm của tôi thực sự rất đơn giản: Trong thời đại AI, đưa hệ thống vốn dĩ phức tạp và có ngưỡng cửa cao của Nghê sư trở nên đơn giản hơn, hiệu quả hơn và dễ hiểu hơn.
               </p>
               <p style={{ margin: '0 0 12px' }}>
-                不一定每个人都要先学很久、看很多书，才能接触这些内容。我们希望通过这个平台，让大家用更轻松的方式，获得一些对自我、人生阶段、选择方向的参考和启发。
+                Không nhất thiết mỗi người đều phải học rất lâu, đọc rất nhiều sách mới có thể tiếp cận những nội dung này. Chúng tôi hy vọng thông qua nền tảng này, mọi người có thể dùng phương thức nhẹ nhàng hơn để nhận được những tham khảo và khơi gợi về bản thân, giai đoạn cuộc đời và phương hướng lựa chọn.
               </p>
               <p style={{
                 margin: '0 0 12px',
@@ -153,26 +153,26 @@ export default function AnnouncementModal() {
                 fontStyle: 'italic',
                 color: '#7a5e2a',
               }}>
-                倪师曾说过一句话：人怎么可能发明出完全没有用的东西呢？
+                Nghê sư từng nói một câu: Con người sao có thể phát minh ra những thứ hoàn toàn vô dụng chứ?
               </p>
               <p style={{ margin: '0 0 12px' }}>
-                我一直觉得，易经如此，紫微斗数也是如此。它们真正有价值的地方，不是让人被某个结果困住，而是让我们更早看见自己的性格惯性、人生课题和选择方向。看见之后，才有机会调整；理解之后，才有机会变得更好。
+                Tôi luôn cảm thấy, Kinh Dịch là như vậy, Tử Vi Đẩu Số cũng là như vậy. Giá trị thực sự của chúng không phải là khiến con người bị vây hãm bởi một kết quả nào đó, mà là để chúng ta sớm nhìn thấy quán tính tính cách, bài học nhân sinh và phương hướng lựa chọn của chính mình. Sau khi nhìn thấy mới có cơ hội điều chỉnh; sau khi thấu hiểu mới có cơ hội trở nên tốt đẹp hơn.
               </p>
               <p style={{ margin: '0 0 12px' }}>
-                至于那些说&ldquo;你当下在看这些，其实也是命运的一部分&rdquo;之类的话，我就不多评价了。
+                Còn về những câu nói kiểu như &ldquo;Việc bạn đang xem những thứ này lúc này, thực chất cũng là một phần của vận mệnh&rdquo;, tôi xin phép không bình luận thêm.
               </p>
               <p style={{ margin: '0 0 12px' }}>
-                这几天账号被小红书抬走了，<strong style={{ color: '#c45a2d' }}>5 月 3 号开始恢复正常更新。</strong>
+                Mấy ngày nay tài khoản bị Tiểu Hồng Thư &ldquo;bế&rdquo; đi rồi, <strong style={{ color: '#c45a2d' }}>từ ngày 3 tháng 5 sẽ bắt đầu khôi phục cập nhật bình thường.</strong>
               </p>
               <p style={{ margin: '0 0 16px', color: '#3d2f10', fontWeight: 500 }}>
-                最后，真心祝愿大家都能越来越了解自己，越来越爱自己，也越来越有能力爱身边的人。
+                Cuối cùng, chân thành chúc nguyện mọi người đều có thể ngày càng thấu hiểu bản thân, ngày càng yêu thương chính mình, và ngày càng có năng lực yêu thương những người xung quanh.
               </p>
               <p style={{ margin: 0, textAlign: 'right', fontSize: '13px', color: '#7a5e2a' }}>
-                ——谢谢大家 🙏
+                —— Cảm ơn mọi người 🙏
               </p>
             </div>
 
-            {/* 底部按钮 */}
+            {/* Chân trang */}
             <div style={{
               padding: '14px 22px',
               borderTop: '1px solid rgba(184,146,42,0.15)',
@@ -197,7 +197,7 @@ export default function AnnouncementModal() {
                   boxShadow: '0 4px 12px rgba(184,146,42,0.3)',
                 }}
               >
-                我知道了
+                Tôi đã hiểu
               </button>
             </div>
           </motion.div>

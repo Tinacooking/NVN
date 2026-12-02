@@ -1,5 +1,5 @@
 /**
- * /library/[book] — 单部古籍目录页
+ * /library/[book] — 
  */
 
 import Link from 'next/link';
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ book: str
   const book = getBookBySlug(slug);
   if (!book) return {};
   return {
-    title: `《${book.title}》· ${book.dynasty} · 紫微斗数古籍原典库`,
+    title: `《${book.title}》· ${book.dynasty} · Tử Vi斗数古籍原典库`,
     description: book.intro,
   };
 }
@@ -43,7 +43,7 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
       </div>
 
       <div className="max-w-3xl mx-auto px-6 py-12">
-        {/* 书名信息 */}
+        {/*  */}
         <div className="text-center mb-12">
           <div style={{ fontSize: '11px', color: 'var(--tx-3)', letterSpacing: '0.3em', marginBottom: '8px' }}>
             {book.dynasty} · {book.author}
@@ -56,7 +56,7 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
           </p>
         </div>
 
-        {/* 章节目录 */}
+        {/*  */}
         <div style={{ background: 'var(--bg-card)', borderRadius: '14px', border: '1px solid rgba(184,146,42,0.2)', overflow: 'hidden' }}>
           <div style={{ padding: '14px 20px', borderBottom: '1px solid rgba(184,146,42,0.15)', fontSize: '11px', color: 'var(--tx-3)', letterSpacing: '0.3em' }}>
             CHAPTERS · 章节目录

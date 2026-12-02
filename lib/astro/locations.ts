@@ -1,0 +1,110 @@
+export interface AstroLocation {
+  id: string;
+  label: string;
+  lat: number;
+  lng: number;
+  tzStr: string;
+  country: string;
+  search: string;
+}
+
+const VN_LOCATIONS: AstroLocation[] = [
+  { id: 'vn-an-giang', label: "Long Xuyên, An Giang", lat: 10.3759, lng: 105.4185, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "an giang long xuyên" },
+  { id: 'vn-ba-ria-vung-tau', label: "Vũng Tàu, Bà Rịa - Vũng Tàu", lat: 10.346, lng: 107.0843, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "bà rịa - vũng tàu vũng tàu" },
+  { id: 'vn-bac-giang', label: "Bắc Giang", lat: 21.281, lng: 106.1975, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "bắc giang bắc giang" },
+  { id: 'vn-bac-kan', label: "Bắc Kạn", lat: 22.147, lng: 105.8348, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "bắc kạn bắc kạn" },
+  { id: 'vn-bac-lieu', label: "Bạc Liêu", lat: 9.2941, lng: 105.7278, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "bạc liêu bạc liêu" },
+  { id: 'vn-bac-ninh', label: "Bắc Ninh", lat: 21.1861, lng: 106.0763, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "bắc ninh bắc ninh" },
+  { id: 'vn-ben-tre', label: "Bến Tre", lat: 10.2433, lng: 106.3756, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "bến tre bến tre" },
+  { id: 'vn-binh-inh', label: "Quy Nhơn, Bình Định", lat: 13.782, lng: 109.2197, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "bình định quy nhơn" },
+  { id: 'vn-binh-duong', label: "Thủ Dầu Một, Bình Dương", lat: 10.9804, lng: 106.6519, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "bình dương thủ dầu một" },
+  { id: 'vn-binh-phuoc', label: "Đồng Xoài, Bình Phước", lat: 11.5349, lng: 106.8832, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "bình phước đồng xoài" },
+  { id: 'vn-binh-thuan', label: "Phan Thiết, Bình Thuận", lat: 10.9289, lng: 108.1021, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "bình thuận phan thiết" },
+  { id: 'vn-ca-mau', label: "Cà Mau", lat: 9.1769, lng: 105.1524, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "cà mau cà mau" },
+  { id: 'vn-can-tho', label: "Cần Thơ", lat: 10.0452, lng: 105.7469, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "cần thơ cần thơ" },
+  { id: 'vn-cao-bang', label: "Cao Bằng", lat: 22.6666, lng: 106.258, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "cao bằng cao bằng" },
+  { id: 'vn-a-nang', label: "Đà Nẵng", lat: 16.0544, lng: 108.2022, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "đà nẵng đà nẵng" },
+  { id: 'vn-ak-lak', label: "Buôn Ma Thuột, Đắk Lắk", lat: 12.6662, lng: 108.05, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "đắk lắk buôn ma thuột" },
+  { id: 'vn-ak-nong', label: "Gia Nghĩa, Đắk Nông", lat: 12.0042, lng: 107.6907, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "đắk nông gia nghĩa" },
+  { id: 'vn-ien-bien', label: "Điện Biên Phủ, Điện Biên", lat: 21.386, lng: 103.023, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "điện biên điện biên phủ" },
+  { id: 'vn-ong-nai', label: "Biên Hòa, Đồng Nai", lat: 10.9453, lng: 106.8243, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "đồng nai biên hòa" },
+  { id: 'vn-ong-thap', label: "Cao Lãnh, Đồng Tháp", lat: 10.4603, lng: 105.6329, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "đồng tháp cao lãnh" },
+  { id: 'vn-gia-lai', label: "Pleiku, Gia Lai", lat: 13.9833, lng: 108.0, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "gia lai pleiku" },
+  { id: 'vn-ha-giang', label: "Hà Giang", lat: 22.8026, lng: 104.9784, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "hà giang hà giang" },
+  { id: 'vn-ha-nam', label: "Phủ Lý, Hà Nam", lat: 20.5411, lng: 105.9139, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "hà nam phủ lý" },
+  { id: 'vn-ha-noi', label: "Hà Nội", lat: 21.0278, lng: 105.8342, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "hà nội hà nội" },
+  { id: 'vn-ha-tinh', label: "Hà Tĩnh", lat: 18.3559, lng: 105.8877, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "hà tĩnh hà tĩnh" },
+  { id: 'vn-hai-duong', label: "Hải Dương", lat: 20.9373, lng: 106.3146, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "hải dương hải dương" },
+  { id: 'vn-hai-phong', label: "Hải Phòng", lat: 20.8449, lng: 106.6881, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "hải phòng hải phòng" },
+  { id: 'vn-hau-giang', label: "Vị Thanh, Hậu Giang", lat: 9.7845, lng: 105.4701, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "hậu giang vị thanh" },
+  { id: 'vn-hoa-binh', label: "Hòa Bình", lat: 20.8172, lng: 105.3376, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "hòa bình hòa bình" },
+  { id: 'vn-hung-yen', label: "Hưng Yên", lat: 20.6464, lng: 106.0511, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "hưng yên hưng yên" },
+  { id: 'vn-khanh-hoa', label: "Nha Trang, Khánh Hòa", lat: 12.2388, lng: 109.1967, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "khánh hòa nha trang" },
+  { id: 'vn-kien-giang', label: "Rạch Giá, Kiên Giang", lat: 10.0125, lng: 105.0809, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "kiên giang rạch giá" },
+  { id: 'vn-kon-tum', label: "Kon Tum", lat: 14.3497, lng: 108.0005, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "kon tum kon tum" },
+  { id: 'vn-lai-chau', label: "Lai Châu", lat: 22.3964, lng: 103.4582, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "lai châu lai châu" },
+  { id: 'vn-lam-ong', label: "Đà Lạt, Lâm Đồng", lat: 11.9404, lng: 108.4583, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "lâm đồng đà lạt" },
+  { id: 'vn-lang-son', label: "Lạng Sơn", lat: 21.8537, lng: 106.761, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "lạng sơn lạng sơn" },
+  { id: 'vn-lao-cai', label: "Lào Cai", lat: 22.4856, lng: 103.9707, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "lào cai lào cai" },
+  { id: 'vn-long-an', label: "Tân An, Long An", lat: 10.5354, lng: 106.4137, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "long an tân an" },
+  { id: 'vn-nam-inh', label: "Nam Định", lat: 20.4388, lng: 106.1621, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "nam định nam định" },
+  { id: 'vn-nghe-an', label: "Vinh, Nghệ An", lat: 18.6734, lng: 105.6923, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "nghệ an vinh" },
+  { id: 'vn-ninh-binh', label: "Ninh Bình", lat: 20.2506, lng: 105.9745, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "ninh bình ninh bình" },
+  { id: 'vn-ninh-thuan', label: "Phan Rang - Tháp Chàm, Ninh Thuận", lat: 11.5643, lng: 108.9886, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "ninh thuận phan rang - tháp chàm" },
+  { id: 'vn-phu-tho', label: "Việt Trì, Phú Thọ", lat: 21.3227, lng: 105.4024, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "phú thọ việt trì" },
+  { id: 'vn-phu-yen', label: "Tuy Hòa, Phú Yên", lat: 13.0882, lng: 109.0929, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "phú yên tuy hòa" },
+  { id: 'vn-quang-binh', label: "Đồng Hới, Quảng Bình", lat: 17.4689, lng: 106.6223, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "quảng bình đồng hới" },
+  { id: 'vn-quang-nam', label: "Tam Kỳ, Quảng Nam", lat: 15.5736, lng: 108.474, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "quảng nam tam kỳ" },
+  { id: 'vn-quang-ngai', label: "Quảng Ngãi", lat: 15.1205, lng: 108.7923, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "quảng ngãi quảng ngãi" },
+  { id: 'vn-quang-ninh', label: "Hạ Long, Quảng Ninh", lat: 20.951, lng: 107.0448, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "quảng ninh hạ long" },
+  { id: 'vn-quang-tri', label: "Đông Hà, Quảng Trị", lat: 16.8163, lng: 107.1003, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "quảng trị đông hà" },
+  { id: 'vn-soc-trang', label: "Sóc Trăng", lat: 9.6025, lng: 105.9739, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "sóc trăng sóc trăng" },
+  { id: 'vn-son-la', label: "Sơn La", lat: 21.327, lng: 103.9144, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "sơn la sơn la" },
+  { id: 'vn-tay-ninh', label: "Tây Ninh", lat: 11.31, lng: 106.0983, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "tây ninh tây ninh" },
+  { id: 'vn-thai-binh', label: "Thái Bình", lat: 20.4463, lng: 106.3366, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "thái bình thái bình" },
+  { id: 'vn-thai-nguyen', label: "Thái Nguyên", lat: 21.5942, lng: 105.8482, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "thái nguyên thái nguyên" },
+  { id: 'vn-thanh-hoa', label: "Thanh Hóa", lat: 19.8067, lng: 105.7852, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "thanh hóa thanh hóa" },
+  { id: 'vn-thua-thien-hue', label: "Huế, Thừa Thiên Huế", lat: 16.4637, lng: 107.5909, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "thừa thiên huế huế" },
+  { id: 'vn-tien-giang', label: "Mỹ Tho, Tiền Giang", lat: 10.36, lng: 106.36, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "tiền giang mỹ tho" },
+  { id: 'vn-tp-ho-chi-minh', label: "TP. Hồ Chí Minh", lat: 10.8231, lng: 106.6297, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "tp. hồ chí minh tp. hồ chí minh" },
+  { id: 'vn-tra-vinh', label: "Trà Vinh", lat: 9.9347, lng: 106.3455, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "trà vinh trà vinh" },
+  { id: 'vn-tuyen-quang', label: "Tuyên Quang", lat: 21.7767, lng: 105.228, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "tuyên quang tuyên quang" },
+  { id: 'vn-vinh-long', label: "Vĩnh Long", lat: 10.2537, lng: 105.9722, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "vĩnh long vĩnh long" },
+  { id: 'vn-vinh-phuc', label: "Vĩnh Yên, Vĩnh Phúc", lat: 21.3089, lng: 105.6049, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "vĩnh phúc vĩnh yên" },
+  { id: 'vn-yen-bai', label: "Yên Bái", lat: 21.7168, lng: 104.8986, tzStr: 'Asia/Ho_Chi_Minh', country: 'VN', search: "yên bái yên bái" },
+];
+
+const INTL_LOCATIONS: AstroLocation[] = [
+  { id: 'i-bangkok-thailand', label: "Bangkok, Thailand", lat: 13.7563, lng: 100.5018, tzStr: 'Asia/Bangkok', country: 'TH', search: "bangkok thailand" },
+  { id: 'i-singapore', label: "Singapore", lat: 1.3521, lng: 103.8198, tzStr: 'Asia/Singapore', country: 'SG', search: "singapore" },
+  { id: 'i-kuala-lumpur-malaysia', label: "Kuala Lumpur, Malaysia", lat: 3.139, lng: 101.6869, tzStr: 'Asia/Kuala_Lumpur', country: 'MY', search: "kuala lumpur malaysia" },
+  { id: 'i-jakarta-indonesia', label: "Jakarta, Indonesia", lat: -6.2088, lng: 106.8456, tzStr: 'Asia/Jakarta', country: 'ID', search: "jakarta indonesia" },
+  { id: 'i-manila-philippines', label: "Manila, Philippines", lat: 14.5995, lng: 120.9842, tzStr: 'Asia/Manila', country: 'PH', search: "manila philippines" },
+  { id: 'i-phnom-penh-cambodia', label: "Phnom Penh, Cambodia", lat: 11.5564, lng: 104.9282, tzStr: 'Asia/Phnom_Penh', country: 'KH', search: "phnom penh cambodia" },
+  { id: 'i-vientiane-laos', label: "Vientiane, Laos", lat: 17.9757, lng: 102.6331, tzStr: 'Asia/Vientiane', country: 'LA', search: "vientiane laos" },
+  { id: 'i-yangon-myanmar', label: "Yangon, Myanmar", lat: 16.8409, lng: 96.1735, tzStr: 'Asia/Yangon', country: 'MM', search: "yangon myanmar" },
+  { id: 'i-tokyo-japan', label: "Tokyo, Japan", lat: 35.6762, lng: 139.6503, tzStr: 'Asia/Tokyo', country: 'JP', search: "tokyo japan" },
+  { id: 'i-seoul-south-korea', label: "Seoul, South Korea", lat: 37.5665, lng: 126.978, tzStr: 'Asia/Seoul', country: 'KR', search: "seoul korea" },
+  { id: 'i-beijing-china', label: "Beijing, China", lat: 39.9042, lng: 116.4074, tzStr: 'Asia/Shanghai', country: 'CN', search: "beijing china" },
+  { id: 'i-shanghai-china', label: "Shanghai, China", lat: 31.2304, lng: 121.4737, tzStr: 'Asia/Shanghai', country: 'CN', search: "shanghai china" },
+  { id: 'i-hong-kong', label: "Hong Kong", lat: 22.3193, lng: 114.1694, tzStr: 'Asia/Hong_Kong', country: 'HK', search: "hong kong" },
+  { id: 'i-taipei-taiwan', label: "Taipei, Taiwan", lat: 25.033, lng: 121.5654, tzStr: 'Asia/Taipei', country: 'TW', search: "taipei taiwan" },
+  { id: 'i-new-delhi-india', label: "New Delhi, India", lat: 28.6139, lng: 77.209, tzStr: 'Asia/Kolkata', country: 'IN', search: "new delhi india" },
+  { id: 'i-sydney-australia', label: "Sydney, Australia", lat: -33.8688, lng: 151.2093, tzStr: 'Australia/Sydney', country: 'AU', search: "sydney australia" },
+  { id: 'i-melbourne-australia', label: "Melbourne, Australia", lat: -37.8136, lng: 144.9631, tzStr: 'Australia/Melbourne', country: 'AU', search: "melbourne australia" },
+  { id: 'i-london-uk', label: "London, UK", lat: 51.5074, lng: -0.1278, tzStr: 'Europe/London', country: 'GB', search: "london uk" },
+  { id: 'i-paris-france', label: "Paris, France", lat: 48.8566, lng: 2.3522, tzStr: 'Europe/Paris', country: 'FR', search: "paris france" },
+  { id: 'i-berlin-germany', label: "Berlin, Germany", lat: 52.52, lng: 13.405, tzStr: 'Europe/Berlin', country: 'DE', search: "berlin germany" },
+  { id: 'i-new-york-usa', label: "New York, USA", lat: 40.7128, lng: -74.006, tzStr: 'America/New_York', country: 'US', search: "new york usa" },
+  { id: 'i-los-angeles-usa', label: "Los Angeles, USA", lat: 34.0522, lng: -118.2437, tzStr: 'America/Los_Angeles', country: 'US', search: "los angeles usa" },
+];
+
+export const ASTRO_LOCATIONS: AstroLocation[] = [...VN_LOCATIONS, ...INTL_LOCATIONS];
+
+export const TZ_OPTIONS: string[] = [
+  'Asia/Ho_Chi_Minh','Asia/Bangkok','Asia/Singapore','Asia/Kuala_Lumpur','Asia/Jakarta','Asia/Manila','Asia/Phnom_Penh','Asia/Vientiane','Asia/Yangon',
+  'Asia/Tokyo','Asia/Seoul','Asia/Shanghai','Asia/Hong_Kong','Asia/Taipei','Asia/Kolkata','Asia/Dubai',
+  'Australia/Sydney','Australia/Melbourne','Pacific/Auckland',
+  'Europe/London','Europe/Paris','Europe/Berlin','Europe/Moscow',
+  'America/New_York','America/Chicago','America/Denver','America/Los_Angeles','America/Sao_Paulo','UTC'
+];

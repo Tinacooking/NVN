@@ -1,0 +1,16 @@
+export const STAR_META: Record<string, { element: string; nature: string; keywords: string[] }> = {
+  'Tử Vi': { element: 'Thổ', nature: 'Trung tính thiên cát', keywords: ['Đế vương', 'Tôn quý', 'Độc lập'] },
+  'Thiên Cơ': { element: 'Mộc', nature: 'Cát tinh', keywords: ['Trí tuệ', 'Biến hóa', 'Mưu lược'] },
+  'Thái Dương': { element: 'Hỏa', nature: 'Cát tinh', keywords: ['Quang minh', 'Danh tiếng', 'Hào sảng'] },
+  'Vũ Khúc': { element: 'Kim', nature: 'Trung tính', keywords: ['Tài lộc', 'Quả quyết', 'Hành động'] },
+  'Thiên Đồng': { element: 'Thủy', nature: 'Cát tinh', keywords: ['Ôn hòa', 'Phúc thọ', 'An hưởng'] },
+  'Liêm Trinh': { element: 'Hỏa', nature: 'Hung trung hữu cát', keywords: ['Tài nghệ', 'Giao tế', 'Đào hoa'] },
+  'Thiên Phủ': { element: 'Thổ', nature: 'Cát tinh', keywords: ['Kho tàng', 'Ổn định', 'Bảo thủ'] },
+  'Thái Âm': { element: 'Thủy', nature: 'Cát tinh', keywords: ['Nhu thuận', 'Tài sản', 'Nội tâm'] },
+  'Tham Lang': { element: 'Mộc', nature: 'Trung tính', keywords: ['Dục vọng', 'Đa tài', 'Giao tế'] },
+  'Cự Môn': { element: 'Thủy', nature: 'Hung trung hữu cát', keywords: ['Ngôn ngữ', 'Thị phi', 'Phân tích'] },
+  'Thiên Tướng': { element: 'Thủy', nature: 'Cát tinh', keywords: ['Phụ tá', 'Ấn tín', 'Công bằng'] },
+  'Thiên Lương': { element: 'Thổ', nature: 'Cát tinh', keywords: 'Phúc ấm,Giải ách,Trưởng bối'.split(',') },
+  'Thất Sát': { element: 'Kim', nature: 'Hung tinh', keywords: ['Tướng tinh', 'Quyết đoán', 'Cô khắc'] },
+  'Phá Quân': { element: 'Thủy', nature: 'Hung tinh', keywords: ['Khai phá', 'Biến động', 'Phá cũ lập mới'] },
+};

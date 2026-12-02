@@ -41,7 +41,7 @@ function formAt(clockHour: string): BirthFormState {
     unknownTime: false,
     province: '',
     city: '',
-    longitude: 120,
+    longitude: 120, utcOffsetMinutes: 420,
     gender: 'male',
   };
 }

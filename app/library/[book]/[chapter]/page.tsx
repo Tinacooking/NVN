@@ -1,5 +1,5 @@
 /**
- * /library/[book]/[chapter] — 单章节阅读页
+ * /library/[book]/[chapter] — 
  */
 
 import Link from 'next/link';
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ book: str
   const result = getChapter(bookSlug, parseInt(chIdx));
   if (!result) return {};
   return {
-    title: `${result.chapter.title} · 《${result.book.title}》· 紫微斗数古籍`,
+    title: `${result.chapter.title} · 《${result.book.title}》· Tử Vi斗数古籍`,
     description: result.chapter.subtitle || `《${result.book.title}》${result.chapter.title}原文`,
   };
 }
@@ -49,7 +49,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
       </div>
 
       <article className="max-w-3xl mx-auto px-6 py-12">
-        {/* 标题 */}
+        {/*  */}
         <div className="text-center mb-10">
           <div style={{ fontSize: '11px', color: 'var(--tx-3)', letterSpacing: '0.25em', marginBottom: '8px' }}>
             《{book.title}》· {book.dynasty}
@@ -64,7 +64,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
           )}
         </div>
 
-        {/* 段落 */}
+        {/*  */}
         <div style={{ background: 'var(--bg-card)', borderRadius: '14px', border: '1px solid rgba(184,146,42,0.2)', padding: '32px 28px' }}>
           {chapter.paragraphs.map((p, i) => (
             <div
@@ -136,7 +136,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
           ))}
         </div>
 
-        {/* 章节导航 */}
+        {/*  */}
         <div style={{ marginTop: '24px', display: 'flex', justifyContent: 'space-between', gap: '12px' }}>
           {prevIdx >= 0 ? (
             <Link

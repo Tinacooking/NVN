@@ -1,23 +1,23 @@
 export interface BirthInfo {
-  year: number;      // Gregorian year（已经过子时换日修正后的"排盘日"）
+  year: number;      // Năm dương lịch (đã hiệu chỉnh đổi ngày theo Tý muộn)
   month: number;     // Gregorian month (1-12)
   day: number;       // Gregorian day
-  hour: number;      // 时辰 branch index (0=子, 1=丑, ... 11=亥)
+  hour: number;      // Chỉ số địa chi giờ (0=Tý, 1=Sửu, ... 11=Hợi)
   gender: 'male' | 'female';
   name?: string;
-  province?: string;   // 出生省份
-  city?: string;       // 出生城市
+  province?: string;   // Tỉnh sinh
+  city?: string;       // Thành phố sinh
   /**
-   * 出生地经度。`generateChart` 不读此字段（`hour` 已是时辰支，推不回钟点）；
-   * 要按真太阳时排盘，请改用 `chart-entry.ts` 的 `generateTrueSolarChart` /
-   * `resolveTrueSolarBirthInfo`，或像 app 那样先经 `formToBirthInfo` 换算。
+   * 。`generateChart` （`hour` ，）；
+   * ， `chart-entry.ts`  `generateTrueSolarChart` /
+   * `resolveTrueSolarBirthInfo`， app  `formToBirthInfo` 。
    */
   longitude?: number;
   /**
-   * 原始输入（用户在表单里实际填的时间），已知出生时间时始终保留。
-   * 例：用户输入 5/9 23:55 → year/month/day 会被改成 5/10（次日子时），
-   *     而这里保存原始的 { year:Y, month:5, day:9, clockHour:23, clockMinute:55 }，
-   *     用于在 chart 页让用户看见"已为你按子时换日规则归到次日"。
+   * （），。
+   * ： 5/9 23:55 → year/month/day  5/10（），
+   *      { year:Y, month:5, day:9, clockHour:23, clockMinute:55 }，
+   *      chart ""。
    */
   origInput?: {
     year: number;
@@ -32,65 +32,65 @@ export interface LunarInfo {
   lunarYear: number;
   lunarMonth: number;    // positive = normal, negative = leap month
   lunarDay: number;
-  yearStem: number;      // 0-9 (甲乙丙丁戊己庚辛壬癸)
-  yearBranch: number;    // 0-11 (子丑寅卯辰巳午未申酉戌亥)
+  yearStem: number;      // 0-9 ()
+  yearBranch: number;    // 0-11 ()
   isLeapMonth: boolean;
-  /** 节气四柱（年/月/日/时柱），如 ["壬午","壬子","壬戌","庚戌"] */
+  /** Tứ trụ theo tiết khí (năm/tháng/ngày/giờ) */
   fourPillars?: [string, string, string, string];
-  /** 非节气四柱（农历口径：正月初一换年 + 农历月，与紫微同历法）——节气交界日其月柱会与 fourPillars 不同 */
+  /** Tứ trụ theo âm lịch (đổi năm đầu tháng 1 âm, cùng lịch pháp Tử Vi) */
   fourPillarsLunar?: [string, string, string, string];
 }
 
-export type SiHua = '禄' | '权' | '科' | '忌';
+export type SiHua = 'Lộc' | 'Quyền' | 'Khoa' | 'Kỵ';
 
-/** 星辰亮度 8 档（紫微斗数标准）——'地' 为 XD1（现代修订亮度表第一版）额外等级 */
-export type StarBrightness = '庙' | '旺' | '得' | '利' | '平' | '不' | '闲' | '陷' | '地';
+/** Độ sáng sao 8 mức (chuẩn Tử Vi); "Địa" là mức thêm của XD1 */
+export type StarBrightness = 'Miếu' | 'Vượng' | 'Đắc' | 'Lợi' | 'Bình' | 'Bất' | 'Hãm' | 'Hãm nặng' | 'Địa';
 
 export interface Star {
   name: string;
   type: 'major' | 'minor' | 'lucky' | 'sha';
   siHua?: SiHua;
-  /** 粗粒度亮度（保留向后兼容，算法判断用） */
+  /** Độ sáng thô (tương thích ngược, dùng cho thuật toán) */
   brightness?: 'bright' | 'normal' | 'dim';
-  /** 原始 7 档亮度（庙/旺/得/利/平/不/陷）—— 显示层使用 */
+  /** Độ sáng gốc 7 mức - dùng cho hiển thị */
   brightnessRaw?: StarBrightness;
 }
 
 export interface SelfSihuaMark {
-  siHua: SiHua;       // 禄/权/科/忌
-  starName: string;   // 自化的星
+  siHua: SiHua;       // ///
+  starName: string;   // 
 }
 
 export interface Palace {
-  branch: number;      // 0-11 (地支索引)
-  stem: number;        // 0-9 (天干索引)
-  name: string;        // 宫名
+  branch: number;      // 0-11 ()
+  stem: number;        // 0-9 ()
+  name: string;        // 
   stars: Star[];
-  daXianAge?: [number, number];   // 大限年龄段
+  daXianAge?: [number, number];   // 
   isCurrentDaXian?: boolean;
   isMingGong?: boolean;
   isShenGong?: boolean;
-  /** 宫干自化（倪师体系核心） */
+  /** Tự hóa cung can (hệ Nghê Hải Hạ) */
   selfSihua?: SelfSihuaMark[];
-  /** 对宫地支索引（永远 = (branch + 6) % 12） */
+  /** Chỉ số địa chi đối cung (luôn = (branch + 6) % 12) */
   oppositeBranch?: number;
-  /** 是否空宫（无主星） */
+  /** Có phải cung vô chính diệu */
   isEmpty?: boolean;
-  /** 若为空宫，借自哪个宫的地支索引 = oppositeBranch */
+  /** Nếu vô chính diệu, mượn từ chỉ số địa chi đối cung */
   borrowedFromBranch?: number;
-  /** 若为空宫，借自哪个宫名 */
+  /** Nếu vô chính diệu, tên cung mượn */
   borrowedFromName?: string;
-  /** 若为空宫，借到的对宫主星名列表（结构化数据，文案层不再需要从文本反查） */
+  /** Nếu vô chính diệu, danh sách chủ tinh mượn từ đối cung */
   borrowedStars?: string[];
 }
 
 export interface DaXianSiHua {
   stemIndex: number;
   stemName: string;
-  lu: string;    // 化禄星名
-  quan: string;  // 化权星名
-  ke: string;    // 化科星名
-  ji: string;    // 化忌星名
+  lu: string;    // 
+  quan: string;  // 
+  ke: string;    // 
+  ji: string;    // 
 }
 
 export interface DaXian {
@@ -98,29 +98,29 @@ export interface DaXian {
   endAge: number;
   palaceBranch: number;
   palaceName: string;
-  stemIndex?: number;    // 大限宫的天干索引（用于大限四化）
+  stemIndex?: number;    // （）
   stemName?: string;
-  siHua?: DaXianSiHua;   // 该大限四化（基于宫干）
+  siHua?: DaXianSiHua;   // Tứ hóa đại hạn (theo cung can)
 }
 
 export interface ZiweiChart {
   birthInfo: BirthInfo;
   lunarInfo: LunarInfo;
-  mingGongBranch: number;    // 命宫地支
-  shenGongBranch: number;    // 身宫地支
-  wuxingJu: number;          // 五行局 (2,3,4,5,6)
-  wuxingJuName: string;      // e.g. '水二局'
-  ziweiPos: number;          // 紫微星位置
-  palaces: Palace[];         // 12宫，按地支0-11排序
+  mingGongBranch: number;    // 
+  shenGongBranch: number;    // 
+  wuxingJu: number;          //  (2,3,4,5,6)
+  wuxingJuName: string;      // e.g. ''
+  ziweiPos: number;          // 
+  palaces: Palace[];         // 12，0-11
   daXians: DaXian[];
   currentAge: number;
   currentDaXianIndex: number;
-  /** Signed analysis-cache eligibility marker assigned by /api/generate. */
+  /** Dấu hiệu cache phân tích được gán bởi /api/generate. */
   analysisCacheProfile?: string;
-  /** 命主星（按命宫地支查表） */
+  /** Mệnh Chủ */
   mingZhu?: string;
-  /** 身主星（按生年地支查表） */
+  /** Thân Chủ */
   shenZhu?: string;
-  /** 阴阳性别（阳男/阴男/阳女/阴女） */
+  /** Âm dương giới tính */
   yinYangGender?: string;
 }

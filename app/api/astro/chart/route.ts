@@ -1,0 +1,44 @@
+import { NextRequest } from 'next/server';
+
+const ASTRO_SERVICE_URL = process.env.ASTRO_SERVICE_URL || 'http://localhost:8011';
+const ASTRO_TIMEOUT_MS = Number.parseInt(process.env.ASTRO_TIMEOUT_MS || '30000', 10);
+
+function bad(msg: string, status = 400) {
+  return new Response(JSON.stringify({ error: msg }), { status, headers: { 'Content-Type': 'application/json' } });
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const chartType = body?.chartType;
+    const input = body?.input;
+    if (chartType !== 'natal' && chartType !== 'solar-return') return bad('Invalid chartType');
+    if (!input || typeof input !== 'object') return bad('Missing input');
+    const required = ['year','month','day','hour','minute','lat','lng','tzStr'];
+    for (const k of required) if (input[k] === undefined || input[k] === null || input[k] === '') return bad(`Missing ${k}`);
+    if (chartType === 'solar-return' && !input.returnYear) return bad('Missing returnYear');
+
+    const endpoint = chartType === 'natal' ? '/v1/chart/natal' : '/v1/chart/solar-return';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), Number.isFinite(ASTRO_TIMEOUT_MS) ? ASTRO_TIMEOUT_MS : 30000);
+    const upstream = await fetch(`${ASTRO_SERVICE_URL}${endpoint}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(input),
+      signal: controller.signal,
+      cache: 'no-store',
+    }).finally(() => clearTimeout(timer));
+
+    const data = await upstream.json().catch(() => ({}));
+    if (!upstream.ok) {
+      return new Response(JSON.stringify({ error: 'Astro service error', detail: data?.detail || data?.error || upstream.statusText }), {
+        status: upstream.status >= 400 ? upstream.status : 502,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+    return new Response(JSON.stringify(data), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  } catch (e: any) {
+    const msg = e?.name === 'AbortError' ? 'Astro service timeout' : String(e?.message || e);
+    return new Response(JSON.stringify({ error: 'Astro chart failed', detail: msg }), { status: 502, headers: { 'Content-Type': 'application/json' } });
+  }
+}

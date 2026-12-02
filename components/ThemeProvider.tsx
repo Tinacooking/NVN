@@ -9,16 +9,10 @@ const ThemeContext = createContext<{
   setTheme: (next: Theme) => void;
 }>({ theme: 'light', toggle: () => {}, setTheme: () => {} });
 
-function getInitialTheme(): Theme {
-  if (typeof document !== 'undefined') {
-    const attr = document.documentElement.getAttribute('data-theme');
-    if (attr === 'light' || attr === 'dark') return attr;
-  }
-  return 'light';
-}
-
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(getInitialTheme);
+  // Keep initial render deterministic to avoid hydration mismatch; the inline head script
+  // already applies the saved theme to <html> before React hydrates.
+  const [theme, setThemeState] = useState<Theme>('light');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {

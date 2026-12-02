@@ -18,19 +18,19 @@ interface PalaceCellProps {
   isSelected?: boolean;
   isSanFang?: boolean;
   delay?: number;
-  /** 叠加四化：星名 → 四化类型（'禄'/'权'/'科'/'忌'） */
+  /** ： → （'Lộc'/'Quyền'/'Khoa'/'Kỵ'） */
   overlayStarSiHua?: Record<string, string>;
-  /** 叠加标签：'年'（流年）或 '限'（大限） */
+  /** ：''（） ''（） */
   overlayLabel?: string;
-  /** 点击叠加四化 badge 回调 */
+  /**  badge  */
   onSiHuaClick?: (starName: string, siHua: string) => void;
 }
 
 const SIHUA_STYLES: Record<string, string> = {
-  '禄': 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
-  '权': 'text-blue-400 bg-blue-500/10 border-blue-500/30',
-  '科': 'text-yellow-400 bg-yellow-500/10 border-yellow-500/30',
-  '忌': 'text-red-400 bg-red-500/10 border-red-500/30',
+  'Lộc': 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
+  'Quyền': 'text-blue-400 bg-blue-500/10 border-blue-500/30',
+  'Khoa': 'text-yellow-400 bg-yellow-500/10 border-yellow-500/30',
+  'Kỵ': 'text-red-400 bg-red-500/10 border-red-500/30',
 };
 
 const SiHuaBadge = ({
@@ -99,7 +99,7 @@ export default function PalaceCell({
           : 'none',
       }}
     >
-      {/* 大限年龄 */}
+      {/*  */}
       {daXianAge && (
         <div className={clsx(
           'absolute top-1 right-1 text-[9px] font-mono tabular-nums',
@@ -111,7 +111,7 @@ export default function PalaceCell({
         </div>
       )}
 
-      {/* 宫名行 */}
+      {/*  */}
       <div className="flex items-center gap-1 mb-0.5 pr-8">
         <span className={clsx('text-[10px] font-medium tracking-wide',
           isMingGong ? 'text-amber-500' : isShenGong ? 'text-sky-500' : ''
@@ -121,20 +121,20 @@ export default function PalaceCell({
           {name}
         </span>
         {isMingGong && (
-          <span className="text-[7px] text-amber-500/80 border border-amber-500/30 px-0.5 rounded leading-tight">命</span>
+          <span className="text-[7px] text-amber-500/80 border border-amber-500/30 px-0.5 rounded leading-tight">Mệnh</span>
         )}
         {isShenGong && (
-          <span className="text-[7px] text-sky-500/80 border border-sky-500/30 px-0.5 rounded leading-tight">身</span>
+          <span className="text-[7px] text-sky-500/80 border border-sky-500/30 px-0.5 rounded leading-tight">Thân</span>
         )}
       </div>
 
-      {/* 干支 */}
+      {/*  */}
       <div className="text-[9px] font-mono mb-1" style={{ color: 'var(--t-faint)', opacity: 0.75 }}>{ganzhi}</div>
 
-      {/* 主星 */}
+      {/*  */}
       <div className="flex flex-col gap-0.5 flex-1">
         {majorStars.length === 0 && (
-          <span className="text-[10px] italic" style={{ color: 'var(--t-faint)', opacity: 0.6 }}>空宫</span>
+          <span className="text-[10px] italic" style={{ color: 'var(--t-faint)', opacity: 0.6 }}>Vô chính diệu</span>
         )}
         {majorStars.map((star) => {
           const overlaySiHua = overlayStarSiHua?.[star.name];
@@ -167,7 +167,7 @@ export default function PalaceCell({
         })}
       </div>
 
-      {/* 吉星 */}
+      {/*  */}
       {luckyStars.length > 0 && (
         <div className="flex flex-wrap gap-x-1 mt-0.5">
           {luckyStars.map(s => {
@@ -193,7 +193,7 @@ export default function PalaceCell({
         </div>
       )}
 
-      {/* 煞星 */}
+      {/*  */}
       {shaStars.length > 0 && (
         <div className="flex flex-wrap gap-x-1">
           {shaStars.map(s => (
@@ -204,7 +204,7 @@ export default function PalaceCell({
         </div>
       )}
 
-      {/* 杂曜 */}
+      {/*  */}
       {minorStars.length > 0 && (
         <div className="flex flex-wrap gap-x-1">
           {minorStars.map(s => (
@@ -215,7 +215,7 @@ export default function PalaceCell({
         </div>
       )}
 
-      {/* 宫底左下角竖排：博士、将前、岁前；三组数据均由 ChartBoard 按当前视图计算。 */}
+      {/* ：Bác Sĩ、、； ChartBoard 。 */}
       {shierShen && (
         <div
           className="flex flex-col items-start mt-1 pt-0.5 text-[8px] leading-tight"

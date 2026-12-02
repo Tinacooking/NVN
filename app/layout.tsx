@@ -29,16 +29,16 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Nirvaner · 紫微斗数 · 三纪',
-  description: 'Hệ thống lập lá số Tử Vi Đẩu Số theo tinh thần Thiên Kỷ Nghê Hải Hạ, Hợp Bàn, Tiểu Lục Nhâm, Mệnh Lý Song Tử và Cổ Thư Nguyên Điển.',
-  keywords: '紫微斗数, 倪海厦, Tử Vi Đẩu Số, Hợp Bàn, Tiểu Lục Nhâm, Thiên Kỷ, Địa Kỷ, Nhân Kỷ, Nirvaner',
+  title: 'Nirvaner · Tử Vi Đẩu Số · Tam Kỷ',
+  description: 'Hệ thống lập lá số Tử Vi Đẩu Số theo tinh thần Thiên Kỷ Nghê Hải Hạ, Hợp Bàn, Tiểu Lục Nhâm, Tarot, Astrology và Cổ Thư Nguyên Điển.',
+  keywords: 'Tử Vi Đẩu Số, Nghê Hải Hạ, Tử Vi Đẩu Số, Hợp Bàn, Tiểu Lục Nhâm, Tarot, Astrology, Natal Chart, Solar Return, Thiên Kỷ, Địa Kỷ, Nhân Kỷ, Nirvaner',
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Nirvaner · 紫微斗数 · 三纪',
-    description: 'Hệ thống lập lá số Tử Vi Đẩu Số, Hợp Bàn, Tiểu Lục Nhâm, Mệnh Lý Song Tử và Cổ Thư Nguyên Điển.',
+    title: 'Nirvaner · Tử Vi Đẩu Số · Tam Kỷ',
+    description: 'Hệ thống lập lá số Tử Vi Đẩu Số, Hợp Bàn, Tiểu Lục Nhâm, Tarot, Astrology và Cổ Thư Nguyên Điển.',
     url: SITE_URL,
     siteName: 'Nirvaner',
     locale: 'vi_VN',

@@ -1,16 +1,16 @@
 /**
- * 样本时辰一致性回归（对应 issue #26）
+ * （ issue #26）
  *
- * FAMOUS_PERSONS 里的 `hour` 是**时辰地支索引 0–11**（0=子 … 11=亥），
- * 不是 0–23 的小时数。历史上注释与索引曾经对不上（11 条里错 7 条：
- * hour 5 写成「午时」实为巳时、3 写成「寅时」实为卯时、4 写成「卯时」实为辰时）。
+ * FAMOUS_PERSONS  `hour` ** 0–11**（0= … 11=），
+ *  0–23 。（11  7 ：
+ * hour 5 「Giờ Ngọ」Giờ Tỵ、3 「Giờ Dần」Giờ Mão、4 「Giờ Mão」Giờ Thìn）。
  *
- * 这条回归钉住两件事：
- *   1. 每条样本的 hour 必须落在 0–11；
- *   2. 带「X时」注释的样本，注释必须与索引对应的地支一致。
+ * ：
+ *   1.  hour  0–11；
+ *   2. 「X」，。
  *
- * 走源码解析而非运行时 import —— famous.ts 带 `server-only`，
- * 直接跑需要额外的 node 条件参数，解析源码更省事也更跨平台。
+ *  import —— famous.ts  `server-only`，
+ *  node ，。
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

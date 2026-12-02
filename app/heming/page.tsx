@@ -83,7 +83,7 @@ export default function HemingPage() {
   const { t } = useAppPreferences();
   const isDark = theme === 'dark';
 
-  // ─── 双方命盘状态 ─────────────────────────────────────────
+  // ─── Hai bên命盘状态 ─────────────────────────────────────────
   const [chartA, setChartA] = useState<ZiweiChart | null>(null);
   const [chartB, setChartB] = useState<ZiweiChart | null>(null);
   const [formA, setFormA] = useState<BirthFormState | null>(null);
@@ -91,7 +91,7 @@ export default function HemingPage() {
   const [presetKey, setPresetKey] = useState(0);
   const [presetData, setPresetData] = useState<typeof SAMPLE_COUPLE | null>(null);
 
-  // ─── AI 合盘分析状态 ─────────────────────────────────────
+  // ─── AI Phân tích Hợp Bàn状态 ─────────────────────────────────────
   const [analysis, setAnalysis] = useState('');
   const [analyzing, setAnalyzing] = useState(false);
   const [question, setQuestion] = useState('');
@@ -113,11 +113,11 @@ export default function HemingPage() {
   const isFormReady = (f: BirthFormState | null): boolean =>
     !!(f && f.year && f.month && f.day && f.gender && (f.unknownTime || (f.clockHour !== '' && f.clockMinute !== '')));
 
-  // ─── 统一入口：起盘 + 合盘分析 ─────────────────────────────
+  // ─── 统一入口：起盘 + Phân tích Hợp Bàn ─────────────────────────────
   const runAnalysis = useCallback(async (q?: string) => {
     setFormError(null);
     if (!isFormReady(formA) || !isFormReady(formB)) {
-      setFormError('请先填写双方完整出生信息');
+      setFormError('请先填写Hai bên完整Thông tin sinh');
       return;
     }
     setAnalyzing(true);
@@ -125,7 +125,7 @@ export default function HemingPage() {
     setAnalysisError(false);
 
     try {
-      // 每次按当前表单起盘，避免编辑出生信息后复用旧盘。
+      // 每次按当前表单起盘，避免编辑Thông tin sinh后复用旧盘。
       const [cA, cB] = await Promise.all([
         generateChart(formToBirthInfo(formA!)),
         generateChart(formToBirthInfo(formB!)),
@@ -214,13 +214,13 @@ export default function HemingPage() {
         </div>
         <div className="grid grid-cols-2 gap-3 text-[12.5px] pt-3" style={{ borderTop: '1px solid var(--bdr)' }}>
           <div>
-            <div className="text-[11px]" style={{ color: 'var(--tx-3)' }}>{t('Cung Mệnh', '命宫')}</div>
+            <div className="text-[11px]" style={{ color: 'var(--tx-3)' }}>{t('Cung Mệnh', 'Mệnh Cung')}</div>
             <div className="font-medium mt-0.5" style={{ color: 'var(--tx-0)' }}>
               {ming ? `${STEMS[ming.stem]}${BRANCHES[ming.branch]}` : ''} · {mingStars}
             </div>
           </div>
           <div>
-            <div className="text-[11px]" style={{ color: 'var(--tx-3)' }}>{t('Cung Phu Thê', '夫妻宫')}</div>
+            <div className="text-[11px]" style={{ color: 'var(--tx-3)' }}>{t('Cung Phu Thê', 'Phu Thê Cung')}</div>
             <div className="font-medium mt-0.5" style={{ color: 'var(--tx-0)' }}>
               {fuqi ? `${STEMS[fuqi.stem]}${BRANCHES[fuqi.branch]}` : ''} · {fqStars}
             </div>
@@ -242,12 +242,12 @@ export default function HemingPage() {
               02 · {t('SONG BÀN HỢP THAM · TÌNH CẢM · HỢP TÁC · GIA ĐẠO', '双盘合参 · 感情 · 合伙 · 亲子')}
             </p>
             <h1 className="font-editorial text-[28px] md:text-[34px] font-semibold tracking-tight" style={{ color: 'var(--tx-0)' }}>
-              {t('Hợp Bàn Tử Vi Phân Tích', '紫微合盘分析')}
+              {t('Hợp Bàn Tử Vi Phân Tích', '紫微Phân tích Hợp Bàn')}
             </h1>
             <p className="mt-2 text-[13.5px] max-w-2xl" style={{ color: 'var(--tx-2)' }}>
               {t(
                 'Nhập ngày giờ sinh của hai người để lập đồng thời hai lá số, đối chiếu cung Mệnh, cung Phu Thê, Tam Phương tương ứng và chu kỳ Đại Hạn.',
-                '输入两个人的出生信息，系统即时生成双盘并对照双方命宫、夫妻宫星曜呼应与相处节奏。',
+                '输入两个人的Thông tin sinh，系统即时生成双盘并对照Hai bênMệnh Cung、Phu Thê Cung星曜呼应与相处节奏。',
               )}
             </p>
           </div>
@@ -262,7 +262,7 @@ export default function HemingPage() {
           <div style={cardStyle}>
             <div className="flex items-center justify-between pb-3 mb-4" style={{ borderBottom: '1px solid var(--bdr)' }}>
               <span className="text-[13px] font-semibold" style={{ color: 'var(--tx-0)' }}>
-                {t('Người thứ nhất (Giáp)', '甲方出生信息')}
+                {t('Người thứ nhất (Giáp)', 'Người AThông tin sinh')}
               </span>
               <span className="font-mono-tabular text-[11px]" style={{ color: 'var(--tx-3)' }}>A</span>
             </div>
@@ -278,7 +278,7 @@ export default function HemingPage() {
           <div style={cardStyle}>
             <div className="flex items-center justify-between pb-3 mb-4" style={{ borderBottom: '1px solid var(--bdr)' }}>
               <span className="text-[13px] font-semibold" style={{ color: 'var(--tx-0)' }}>
-                {t('Người thứ hai (Ất)', '乙方出生信息')}
+                {t('Người thứ hai (Ất)', 'Người BThông tin sinh')}
               </span>
               <span className="font-mono-tabular text-[11px]" style={{ color: 'var(--tx-3)' }}>B</span>
             </div>
@@ -311,7 +311,7 @@ export default function HemingPage() {
             className="btn-primary py-2.5 px-6 shrink-0 disabled:opacity-50"
           >
             <Send size={14} />
-            <span>{analyzing ? t('Đang phân tích…', '合盘推演中…') : t('Bắt đầu Hợp Bàn', '开始合盘分析')}</span>
+            <span>{analyzing ? t('Đang phân tích…', '合盘推演中…') : t('Bắt đầu Hợp Bàn', '开始Phân tích Hợp Bàn')}</span>
           </button>
         </div>
 
@@ -325,15 +325,15 @@ export default function HemingPage() {
         {(chartA && chartB) && (
           <div ref={analysisRef} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {renderChartBadgeSummary(chartA, t('LÁ SỐ GIÁP (A)', '甲方命盘'))}
-              {renderChartBadgeSummary(chartB, t('LÁ SỐ ẤT (B)', '乙方命盘'))}
+              {renderChartBadgeSummary(chartA, t('LÁ SỐ GIÁP (A)', 'Người A命盘'))}
+              {renderChartBadgeSummary(chartB, t('LÁ SỐ ẤT (B)', 'Người B命盘'))}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
               {[
                 { key: 'reading' as const, label: t('Luận giải Hợp Bàn', '双盘合参解读') },
-                { key: 'chartA' as const, label: t('Xem lá số Giáp (A)', '查看甲方 12 宫') },
-                { key: 'chartB' as const, label: t('Xem lá số Ất (B)', '查看乙方 12 宫') },
+                { key: 'chartA' as const, label: t('Xem lá số Giáp (A)', '查看Người A 12 宫') },
+                { key: 'chartB' as const, label: t('Xem lá số Ất (B)', '查看Người B 12 宫') },
               ].map((item) => {
                 const active = inspectTab === item.key;
                 return (

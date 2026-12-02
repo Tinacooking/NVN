@@ -1,6 +1,6 @@
 /**
- * /knowledge — 知识库主页
- * 列出 14 主星，每星可看其在 13 宫位的解读
+ * /knowledge — 
+ *  14 ， 13 
  */
 
 import Link from 'next/link';
@@ -9,9 +9,9 @@ import { TOPIC_LABEL } from '@/lib/ziwei/db-analysis';
 import SiteHeader from '@/components/SiteHeader';
 
 export const metadata = {
-  title: '紫微斗数知识库 · 14 主星 × 13 宫位 · 倪海厦正宗体系',
-  description: '基于倪海厦《天纪》体系与古籍《紫微斗数全集》《骨髓赋》编纂的紫微斗数知识库。覆盖 14 主星在 13 个宫位的完整论断，含一句话定调、核心论断、命盘依据、经典出处。',
-  keywords: ['紫微斗数', '倪海厦', '倪海厦紫微斗数', '紫微斗数全集', '紫微斗数全书', '14 主星', '12 宫位'],
+  title: 'Tử Vi斗数知识库 · 14 主星 × 13 宫位 · 倪海厦正宗体系',
+  description: '基于倪海厦《天纪》体系与古籍《Tử Vi斗数全集》《骨髓赋》编纂的Tử Vi斗数知识库。覆盖 14 主星在 13 个宫位的完整论断，含一句话定调、核心论断、命盘依据、经典出处。',
+  keywords: ['Tử Vi斗数', '倪海厦', '倪海厦Tử Vi斗数', 'Tử Vi斗数全集', 'Tử Vi斗数全书', '14 主星', '12 宫位'],
 };
 
 export default function KnowledgeHomePage() {
@@ -20,7 +20,7 @@ export default function KnowledgeHomePage() {
   return (
     <div style={{ background: 'var(--bg-0)', minHeight: '100vh' }}>
       <SiteHeader />
-      {/* 顶栏 */}
+      {/*  */}
       <div className="px-6 py-3 flex items-center justify-between max-w-5xl mx-auto"
         style={{ borderBottom: '1px solid var(--bdr)' }}>
         <Link href="/" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.3em', textDecoration: 'none' }}>
@@ -42,7 +42,7 @@ export default function KnowledgeHomePage() {
           <div style={{ height: '1px', width: '48px', background: 'linear-gradient(to left, transparent, rgba(184,146,42,0.4))' }} />
         </div>
         <h1 style={{ fontSize: 'clamp(28px, 4vw, 42px)', fontWeight: 700, color: 'var(--tx-0)', letterSpacing: '0.15em', marginBottom: '12px' }}>
-          紫微斗数知识库
+          Tử Vi斗数知识库
         </h1>
         <p style={{ fontSize: '14px', color: 'var(--tx-2)', letterSpacing: '0.08em', maxWidth: '600px', margin: '0 auto', lineHeight: 1.7 }}>
           14 主星 × 13 宫位 = <strong style={{ color: 'var(--ac)' }}>{ALL_STARS.length * ALL_TOPICS.length}</strong> 项专题<br />
@@ -50,7 +50,7 @@ export default function KnowledgeHomePage() {
         </p>
       </div>
 
-      {/* 14 主星卡片 */}
+      {/* 14  */}
       <div className="max-w-5xl mx-auto px-6 pb-20">
         <div style={{ fontSize: '11px', color: 'var(--tx-3)', letterSpacing: '0.3em', textAlign: 'center', marginBottom: '24px' }}>
           十四主星
@@ -79,7 +79,7 @@ export default function KnowledgeHomePage() {
           ))}
         </div>
 
-        {/* 详细列表（每个主星 + 简介 + 进入按钮） */}
+        {/* （ +  + ） */}
         <div className="mt-14 space-y-4">
           {ALL_STARS.map(star => (
             <div key={star} style={{

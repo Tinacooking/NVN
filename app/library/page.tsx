@@ -1,5 +1,5 @@
 /**
- * 古籍原典查询库 · 主页
+ *  · 
  */
 import Link from 'next/link';
 import { ALL_BOOKS, TOTAL_PARAGRAPHS } from '@/lib/classics';
@@ -7,8 +7,8 @@ import LibrarySearch from './LibrarySearch';
 import SiteHeader from '@/components/SiteHeader';
 
 export const metadata = {
-  title: '古籍原典库 · Nirvaner · 紫微斗数全集 / 全书 / 骨髓赋',
-  description: '紫微斗数权威古籍全文检索：《紫微斗数全集》《紫微斗数全书》《骨髓赋》',
+  title: '古籍原典库 · Nirvaner · Tử Vi斗数全集 / 全书 / 骨髓赋',
+  description: 'Tử Vi斗数权威古籍全文检索：《Tử Vi斗数全集》《Tử Vi斗数全书》《骨髓赋》',
 };
 
 export default function LibraryHomePage() {
@@ -22,7 +22,7 @@ export default function LibraryHomePage() {
             CLASSICS ARCHIVE · 古籍原典库
           </p>
           <h1 className="font-editorial text-[28px] md:text-[36px] font-semibold tracking-tight" style={{ color: 'var(--tx-0)' }}>
-            紫微斗数古籍原典库
+            Tử Vi斗数古籍原典库
           </h1>
           <p className="mt-2 text-[14px]" style={{ color: 'var(--tx-2)' }}>
             收录 <strong style={{ color: 'var(--tx-0)' }}>{ALL_BOOKS.length}</strong> 部公版古籍 · 共{' '}

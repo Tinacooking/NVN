@@ -43,7 +43,7 @@ export const XIAOLIUREN_PALACES: XiaoLiuRenPalace[] = [
     verdictZh: '大吉 · 静守安稳',
     verdictVi: 'Đại Cát · Tĩnh thủ an ổn',
     level: 'good',
-    verseZh: '大安事事昌，求谋在东方；失物去不远，宅舍保安康。行人身未动，病者主无妨；将军回田野，仔细更推详。',
+    verseZh: '大安事事昌，求谋在东方；失物去不远，宅舍保安康。行人身未动，病者主无妨；Tướng Quân回田野，仔细更推详。',
     verseVi: 'Đại An mọi việc hanh thông, cầu mưu hướng Đông; vật mất chưa đi xa, gia trạch bình an. Người đi chưa khởi hành, người bệnh không đáng ngại; giữ vững nền tảng ắt thành.',
     summaryZh: '诸事安稳顺遂，利静不利急进。适合守成、长期规划、签约与按部就班推进。',
     summaryVi: 'Mọi sự vững vàng thuận lợi, hợp tĩnh thủ và tiến bước chắc chắn hơn là nóng vội đổi thay đột ngột.',
@@ -117,7 +117,7 @@ export const XIAOLIUREN_PALACES: XiaoLiuRenPalace[] = [
       travelVi: 'Chuyến đi thuận lợi, sắp nhận tin tức từ người phương xa.',
       travelZh: '出行顺畅，远方之人很快传来音讯。',
       lostVi: 'Dễ tìm lại nhanh chóng, chú ý hướng Nam hoặc hỏi người đi ngang.',
-      lostZh: '失物很快有望找回，留意南方或在午未申时寻找。',
+      lostZh: '失物很快有望找回，留意南方或在午未Giờ Thân寻找。',
       healthVi: 'Khí sắc tốt, nếu đang ốm thì hồi phục nhanh.',
       healthZh: '病痛易愈，状态迅速回升，注意防上火即可。',
     },
@@ -246,13 +246,16 @@ export function calculateXiaoLiuRen(n1: number, n2: number, n3: number, lunarLab
   };
 }
 
-const SHICHEN_NAMES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+const SHICHEN_NAMES = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
 const SHICHEN_NAMES_VI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
 
 export function getCurrentLunarXiaoLiuRenInput(date = new Date()): {
   lunarMonth: number;
   lunarDay: number;
   shichenNum: number; // 1..12
+  solarDate: string;
+  solarTime: string;
+  solarDateTime: string;
   labelZh: string;
   labelVi: string;
 } {
@@ -262,11 +265,22 @@ export function getCurrentLunarXiaoLiuRenInput(date = new Date()): {
   const h = date.getHours();
   const branchIdx = h === 23 ? 0 : Math.floor((h + 1) / 2) % 12;
   const shichenNum = branchIdx + 1;
+  const dd = String(date.getDate()).padStart(2, '0');
+  const mo = String(date.getMonth() + 1).padStart(2, '0');
+  const yyyy = date.getFullYear();
+  const hh = String(date.getHours()).padStart(2, '0');
+  const mm = String(date.getMinutes()).padStart(2, '0');
+  const solarTime = `${hh}:${mm}`;
+  const solarDate = `${dd}/${mo}/${yyyy}`;
+  const solarDateTime = `${solarDate} ${solarTime}`;
   return {
     lunarMonth,
     lunarDay,
     shichenNum,
-    labelZh: `农历 ${lunarMonth}月${lunarDay}日 ${SHICHEN_NAMES[branchIdx]}时`,
-    labelVi: `Âm lịch tháng ${lunarMonth} ngày ${lunarDay} giờ ${SHICHEN_NAMES_VI[branchIdx]} (${SHICHEN_NAMES[branchIdx]}时)`,
+    solarDate,
+    solarTime,
+    solarDateTime,
+    labelZh: `Dương lịch ${solarDateTime} · Âm lịch tháng ${lunarMonth} ngày ${lunarDay} giờ ${SHICHEN_NAMES[branchIdx]}`,
+    labelVi: `Dương lịch ${solarDateTime} · Âm lịch tháng ${lunarMonth} ngày ${lunarDay} giờ ${SHICHEN_NAMES_VI[branchIdx]}`,
   };
 }

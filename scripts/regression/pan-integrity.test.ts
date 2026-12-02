@@ -1,27 +1,27 @@
 /**
- * 回归测试 — 排盘完整性 (2026-05-15)
+ *  —  (2026-05-15)
  *
- * 起因: 用户反馈"天机天梁在财帛宫被说成夫妻宫"。
- * 排查结论: 算法层 100% 正确, 是 AI context 文本歧义。
- * 但为防止未来真的有人改坏排盘核心 (algorithm.ts / school-patches),
- * 把"排盘必须满足的紫微斗数铁律"固化成断言, 进 CI 每次 push 跑。
+ * : "Thiên CơThiên LươngTài Bạch CungPhu Thê Cung"。
+ * :  100% ,  AI context 。
+ *  (algorithm.ts / school-patches),
+ * "Tử Vi",  CI  push 。
  *
- * 跑: npx tsx scripts/regression/pan-integrity.test.ts
- * 失败 exit 1 → CI 红
+ * : npx tsx scripts/regression/pan-integrity.test.ts
+ *  exit 1 → CI 
  *
- * 不引 vitest, 用项目现有 tsx + 自定义断言惯例 (同 test-school-patches.ts)
+ *  vitest,  tsx +  ( test-school-patches.ts)
  */
 import { generateChart } from '../../lib/ziwei/algorithm';
 import type { BirthInfo, ZiweiChart } from '../../lib/ziwei/types';
 
 const BR = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
-const PALACE_12 = ['命宫','兄弟','夫妻','子女','财帛','疾厄','迁移','仆役','官禄','田宅','福德','父母'];
+const PALACE_12 = ['Mệnh Cung','兄弟','夫妻','子女','财帛','疾厄','迁移','仆役','官禄','田宅','福德','父母'];
 
 let failures = 0;
 const fail = (msg: string) => { console.error(`  ✗ ${msg}`); failures++; };
 const ok = (msg: string) => console.log(`  ✓ ${msg}`);
 
-// ── 采样: 跨年代/月/时辰/性别, 覆盖足够多命盘形态 ──
+// ── : ///,  ──
 const samples: BirthInfo[] = [];
 for (let y = 1960; y <= 2010; y += 7)
   for (let m = 1; m <= 12; m += 3)
@@ -42,27 +42,27 @@ for (const bi of samples) {
 
   const tag = `${bi.year}-${bi.month}-${bi.day} h${bi.hour} ${bi.gender}`;
 
-  // 铁律 1: 必须正好 12 宫
+  //  1:  12 
   if (chart.palaces.length !== 12) { fail(`${tag}: 宫数 ${chart.palaces.length} ≠ 12`); continue; }
 
-  // 铁律 2: 12 宫名齐全且唯一(命宫/兄弟/.../父母)
+  //  2: 12 (Mệnh Cung//.../)
   const names = chart.palaces.map(p => p.name).sort();
   const expect = [...PALACE_12].sort();
   if (JSON.stringify(names) !== JSON.stringify(expect)) {
     fail(`${tag}: 宫名集合不对 = ${names.join(',')}`); continue;
   }
 
-  // 铁律 3: 12 宫地支 0-11 各且仅一次
+  //  3: 12  0-11 
   const branches = chart.palaces.map(p => p.branch).sort((a,b)=>a-b);
   if (JSON.stringify(branches) !== JSON.stringify([0,1,2,3,4,5,6,7,8,9,10,11])) {
     fail(`${tag}: 地支不是 0-11 全覆盖 = ${branches.join(',')}`); continue;
   }
 
-  // 铁律 4: 命宫唯一 + isMingGong 标记一致
-  const mingByName = chart.palaces.filter(p => p.name === '命宫');
-  if (mingByName.length !== 1) { fail(`${tag}: 命宫数量 ${mingByName.length}`); continue; }
+  //  4: Mệnh Cung + isMingGong 
+  const mingByName = chart.palaces.filter(p => p.name === 'Mệnh Cung');
+  if (mingByName.length !== 1) { fail(`${tag}: Mệnh Cung数量 ${mingByName.length}`); continue; }
 
-  // 铁律 5: 十二宫逆时针排布 — 从命宫地支起, 第 k 宫地支 = (命宫地支 - k + 12) % 12
+  //  5:  — Mệnh Cung,  k  = (Mệnh Cung - k + 12) % 12
   const mingBranch = mingByName[0].branch;
   for (let k = 0; k < 12; k++) {
     const expectBranch = ((mingBranch - k) % 12 + 12) % 12;
@@ -74,10 +74,10 @@ for (const bi of samples) {
     }
   }
 
-  // 铁律 6: 机梁同宫只可能在 辰 或 戌
+  //  6:    
   const jl = chart.palaces.find(p => {
     const ms = p.stars.filter(s => s.type === 'major').map(s => s.name);
-    return ms.includes('天机') && ms.includes('天梁');
+    return ms.includes('Thiên Cơ') && ms.includes('Thiên Lương');
   });
   if (jl) {
     jiliangCount++;
@@ -86,14 +86,14 @@ for (const bi of samples) {
     }
   }
 
-  // 铁律 7: 紫微 与 天府 永远是固定相对位置 — 同盘必同时存在, 且
-  //   紫微地支 + 天府地支 关系符合"寅申线对称"(紫微+天府 地支和 ≡ 4 mod 12 是错的简化,
-  //   正确铁律: 天府地支 = (4 - 紫微地支 + 12*N) → 即 紫府永远关于 寅(2)/申(8) 轴对称,
-  //   等价: (紫微branch + 天府branch) % 12 === 4)
+  //  7: Tử Vi  Thiên Phủ  — , 
+  //   Tử Vi + Thiên Phủ ""(Tử Vi+Thiên Phủ  ≡ 4 mod 12 ,
+  //   : Thiên Phủ = (4 - Tử Vi + 12*N) →   (2)/(8) ,
+  //   : (Tử Vibranch + Thiên Phủbranch) % 12 === 4)
   let ziB = -1, fuB = -1;
   for (const p of chart.palaces) for (const s of p.stars) {
-    if (s.name === '紫微') ziB = p.branch;
-    if (s.name === '天府') fuB = p.branch;
+    if (s.name === 'Tử Vi') ziB = p.branch;
+    if (s.name === 'Thiên Phủ') fuB = p.branch;
   }
   if (ziB >= 0 && fuB >= 0) {
     ziFuOppCount++;
@@ -106,7 +106,7 @@ for (const bi of samples) {
 console.log(`\n采样统计: 机梁同宫盘 ${jiliangCount} 个(均验证辰/戌), 紫府盘 ${ziFuOppCount} 个(均验证对称)`);
 
 if (failures === 0) {
-  console.log(`\n✅ 排盘完整性回归全过 (${samples.length} 盘 × 7 条紫微铁律)\n`);
+  console.log(`\n✅ 排盘完整性回归全过 (${samples.length} 盘 × 7 条Tử Vi铁律)\n`);
   process.exit(0);
 } else {
   console.error(`\n❌ 排盘完整性回归 ${failures} 处失败 — 排盘核心被改坏, 禁止上线\n`);

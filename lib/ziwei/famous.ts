@@ -1,6 +1,5 @@
 /**
- * 名人命盘数据库
- * 基于公开记录的出生日期，时辰为估算值（部分有文献记载）
+ * Danh sách mệnh bàn của những người nổi tiếng (Dữ liệu mẫu)
  */
 
 import 'server-only';
@@ -9,166 +8,166 @@ export interface FamousPerson {
   id: string;
   name: string;
   nameEn: string;
-  category: '商业' | '文艺' | '历史' | '体育' | '科技';
-  description: string;           // 一句话身份介绍
+  category: 'Thương mại' | 'Văn nghệ' | 'Lịch sử' | 'Thể thao' | 'Khoa học';
+  description: string;           // Mô tả ngắn gọn
   descriptionEn: string;
   year: number;
   month: number;
   day: number;
-  hour: number;                  // 时辰地支索引 0-11
+  hour: number;                  // Địa chi giờ sinh 0-11
   gender: 'male' | 'female';
-  notable: string;               // 命盘亮点提示（启发用户兴趣）
+  notable: string;               // Đặc điểm mệnh bàn (Tiếng Việt)
   notableEn: string;
 }
 
 export const FAMOUS_PERSONS: FamousPerson[] = [
-  // ─── 商业传奇 ─────────────────────────────────────────────
+  // ─── Lĩnh vực Thương mại ─────────────────────────────────────────────
   {
     id: 'ma-yun',
-    name: '马云',
+    name: 'Mã Vân',
     nameEn: 'Jack Ma',
-    category: '商业',
-    description: '阿里巴巴创始人',
+    category: 'Thương mại',
+    description: 'Người sáng lập Alibaba',
     descriptionEn: 'Founder of Alibaba',
-    year: 1964, month: 9, day: 10, hour: 5,  // 约巳时
+    year: 1964, month: 9, day: 10, hour: 5,  // Giờ Tỵ
     gender: 'male',
-    notable: '命盘显示极强的破格重建之力，官禄宫星曜与互联网商业帝国高度对应',
+    notable: 'Mệnh bàn hiển thị sức mạnh phá cách tái thiết cực mạnh, các sao tại cung Quan Lộc tương ứng cao độ với đế chế kinh doanh internet',
     notableEn: 'The chart shows an exceptional ability to break established patterns and rebuild, while the Career Palace closely parallels the rise of an internet business empire.',
   },
   {
     id: 'li-jiacheng',
-    name: '李嘉诚',
+    name: 'Lý Gia Thành',
     nameEn: 'Li Ka-shing',
-    category: '商业',
-    description: '香港超级富豪，长和系创始人',
+    category: 'Thương mại',
+    description: 'Siêu tỷ phú Hồng Kông, người sáng lập tập đoàn Trường Hòa',
     descriptionEn: 'Hong Kong billionaire and founder of the CK Hutchison business empire',
-    year: 1928, month: 7, day: 29, hour: 3,  // 约卯时
+    year: 1928, month: 7, day: 29, hour: 3,  // Giờ Mão
     gender: 'male',
-    notable: '财帛宫四化是研究东方首富命盘的绝佳案例，禄存守财，越积越厚',
+    notable: 'Tứ Hóa tại cung Tài Bạch là trường hợp tuyệt vời để nghiên cứu mệnh bàn của vị tỷ phú giàu nhất phương Đông, Lộc Tồn thủ tài, càng tích càng dày',
     notableEn: 'The Four Transformations in the Wealth Palace make this a compelling case study of extraordinary wealth; Lu Cun preserves assets and supports steady accumulation.',
   },
   {
     id: 'ren-zhengfei',
-    name: '任正非',
+    name: 'Nhậm Chính Phi',
     nameEn: 'Ren Zhengfei',
-    category: '商业',
-    description: '华为创始人',
+    category: 'Thương mại',
+    description: 'Người sáng lập Huawei',
     descriptionEn: 'Founder of Huawei',
-    year: 1944, month: 10, day: 25, hour: 3, // 卯时
+    year: 1944, month: 10, day: 25, hour: 3, // Giờ Mão
     gender: 'male',
-    notable: '七杀入命格局，一生逆风而行，越打压越强大，倪师七杀理论的活教材',
+    notable: 'Cách cục Thất Sát nhập Mệnh, một đời đi ngược chiều gió, càng bị chèn ép càng mạnh mẽ, là giáo trình sống về lý luận Thất Sát của Nghê sư',
     notableEn: 'Qi Sha in the Life Palace points to a life strengthened by adversity—the greater the pressure, the stronger the response—making this a vivid case study of traditional Qi Sha theory.',
   },
 
-  // ─── 文艺名人 ─────────────────────────────────────────────
+  // ─── Lĩnh vực Văn nghệ ─────────────────────────────────────────────
   {
     id: 'zhang-ailing',
-    name: '张爱玲',
+    name: 'Trương Ái Linh',
     nameEn: 'Eileen Chang',
-    category: '文艺',
-    description: '中国现代文学巨匠',
+    category: 'Văn nghệ',
+    description: 'Đại thụ văn học hiện đại Trung Quốc',
     descriptionEn: 'A master of modern Chinese literature',
-    year: 1920, month: 9, day: 30, hour: 1, // 丑时
+    year: 1920, month: 9, day: 30, hour: 1, // Giờ Sửu
     gender: 'female',
-    notable: '命盘孤独星曜组合与其传奇感情经历、文学成就形成神奇对照',
+    notable: 'Sự kết hợp các sao cô độc trên mệnh bàn tạo nên sự đối chiếu kỳ diệu với trải nghiệm tình cảm truyền kỳ và thành tựu văn học của bà',
     notableEn: 'The chart’s combination of solitary stars forms a striking parallel with her celebrated romantic history and literary achievements.',
   },
   {
     id: 'jay-chou',
-    name: '周杰伦',
+    name: 'Châu Kiệt Luân',
     nameEn: 'Jay Chou',
-    category: '文艺',
-    description: '华语流行音乐天王',
+    category: 'Văn nghệ',
+    description: 'Thiên vương nhạc Pop Hoa ngữ',
     descriptionEn: 'Mandopop singer-songwriter and cultural icon',
-    year: 1979, month: 1, day: 18, hour: 1,  // 丑时（据报道夜间出生）
+    year: 1979, month: 1, day: 18, hour: 1,  // Giờ Sửu
     gender: 'male',
-    notable: '文曲星与贪狼的组合，天生才艺之命，命盘解释了他为何能横跨音乐各风格',
+    notable: 'Sự kết hợp giữa sao Văn Khúc và Tham Lang, mệnh thiên bẩm tài hoa, mệnh bàn giải thích lý do tại sao anh có thể sải bước qua mọi phong cách âm nhạc',
     notableEn: 'The combination of Wen Qu and Tan Lang suggests natural artistic talent and helps explain his ability to move across musical styles.',
   },
   {
     id: 'wang-fei',
-    name: '王菲',
+    name: 'Vương Phi',
     nameEn: 'Faye Wong',
-    category: '文艺',
-    description: '华语乐坛最具传奇色彩的女歌手',
+    category: 'Văn nghệ',
+    description: 'Nữ ca sĩ huyền thoại nhất làng nhạc Hoa ngữ',
     descriptionEn: 'One of the most iconic singers in Chinese pop',
-    year: 1969, month: 8, day: 8, hour: 4,   // 辰时
+    year: 1969, month: 8, day: 8, hour: 4,   // Giờ Thìn
     gender: 'female',
-    notable: '夫妻宫星曜与其两段传奇婚姻高度对应，感情格局极具研究价值',
+    notable: 'Các sao tại cung Phu Thê tương ứng cao độ với hai cuộc hôn nhân truyền kỳ, cách cục tình cảm cực kỳ có giá trị nghiên cứu',
     notableEn: 'The stars in the Marriage Palace closely parallel her two high-profile marriages, making the relationship pattern especially valuable for study.',
   },
   {
     id: 'lin-zhiling',
-    name: '林志玲',
+    name: 'Lâm Chí Linh',
     nameEn: 'Lin Chi-ling',
-    category: '文艺',
-    description: '台湾名模、演员',
+    category: 'Văn nghệ',
+    description: 'Siêu mẫu, diễn viên Đài Loan',
     descriptionEn: 'Taiwanese model and actress',
-    year: 1974, month: 11, day: 29, hour: 5, // 巳时
+    year: 1974, month: 11, day: 29, hour: 5, // Giờ Tỵ
     gender: 'female',
-    notable: '太阴守命的女性美貌典范，命盘完美印证倪师"太阴入命女孩最漂亮"的论断',
+    notable: 'Điển hình cho vẻ đẹp nữ giới của cách Thái Âm thủ Mệnh, mệnh bàn minh chứng hoàn hảo cho luận điểm của Nghê sư: "Con gái Thái Âm nhập Mệnh là đẹp nhất"',
     notableEn: 'Tai Yin guarding the Life Palace is a classic symbol of feminine grace, closely echoing the traditional view that this placement bestows exceptional beauty.',
   },
 
-  // ─── 科技精英 ─────────────────────────────────────────────
+  // ─── Lĩnh vực Khoa học kỹ thuật ─────────────────────────────────────────────
   {
     id: 'steve-jobs',
-    name: '乔布斯',
+    name: 'Kiều Bố Tư',
     nameEn: 'Steve Jobs',
-    category: '科技',
-    description: '苹果公司联合创始人',
+    category: 'Khoa học',
+    description: 'Đồng sáng lập công ty Apple',
     descriptionEn: 'Co-founder of Apple',
-    year: 1955, month: 2, day: 24, hour: 6,  // 午时
+    year: 1955, month: 2, day: 24, hour: 6,  // Giờ Ngọ
     gender: 'male',
-    notable: '破军入命格局，被亲生父母遗弃又创建苹果帝国，破而后立的命盘典范',
+    notable: 'Cách cục Phá Quân nhập Mệnh, bị cha mẹ ruột bỏ rơi rồi lại sáng lập đế chế Apple, điển hình của mệnh bàn "phá nhi hậu lập"',
     notableEn: 'Po Jun in the Life Palace, adoption at birth, and the creation of the Apple empire make this an archetypal chart of renewal after disruption.',
   },
   {
     id: 'elon-musk',
-    name: '马斯克',
+    name: 'Mã Tư Khắc',
     nameEn: 'Elon Musk',
-    category: '科技',
-    description: '特斯拉、SpaceX创始人',
+    category: 'Khoa học',
+    description: 'Người sáng lập Tesla, SpaceX',
     descriptionEn: 'Founder of SpaceX and CEO of Tesla',
-    year: 1971, month: 6, day: 28, hour: 4,  // 辰时（7:30AM 有文献记录）
+    year: 1971, month: 6, day: 28, hour: 4,  // Giờ Thìn (7:30 sáng)
     gender: 'male',
-    notable: '杀破狼格局的极致体现，命盘中驿马星旺盛，一生在改变人类未来边界',
+    notable: 'Thể hiện cực hạn của cách cục Sát Phá Tham, sao Dịch Mã trong mệnh bàn vượng thịnh, một đời thay đổi ranh giới tương lai của nhân loại',
     notableEn: 'An intense expression of the Sha Po Lang pattern, with a powerful Travel Horse star and a life devoted to pushing the boundaries of humanity’s future.',
   },
 
-  // ─── 体育明星 ─────────────────────────────────────────────
+  // ─── Lĩnh vực Thể thao ─────────────────────────────────────────────
   {
     id: 'yao-ming',
-    name: '姚明',
+    name: 'Diêu Minh',
     nameEn: 'Yao Ming',
-    category: '体育',
-    description: 'NBA传奇中锋，中国篮球代言人',
+    category: 'Thể thao',
+    description: 'Trung phong huyền thoại NBA, đại sứ bóng rổ Trung Quốc',
     descriptionEn: 'Legendary NBA center and ambassador for Chinese basketball',
-    year: 1980, month: 9, day: 12, hour: 5,  // 巳时
+    year: 1980, month: 9, day: 12, hour: 5,  // Giờ Tỵ
     gender: 'male',
-    notable: '天梁守命，高大威严，官禄宫星象与其职业成就高度吻合',
+    notable: 'Thiên Lương thủ Mệnh, cao lớn uy nghiêm, tinh tượng cung Quan Lộc khớp cao độ với thành tựu nghề nghiệp',
     notableEn: 'Tian Liang guarding the Life Palace suggests stature and dignity, while the Career Palace closely aligns with his professional achievements.',
   },
   {
     id: 'li-na',
-    name: '李娜',
+    name: 'Lý Na',
     nameEn: 'Li Na',
-    category: '体育',
-    description: '中国网球大满贯得主',
+    category: 'Thể thao',
+    description: 'Tay vợt Trung Quốc đoạt giải Grand Slam',
     descriptionEn: 'Chinese Grand Slam tennis champion',
-    year: 1982, month: 2, day: 26, hour: 2,  // 寅时
+    year: 1982, month: 2, day: 26, hour: 2,  // Giờ Dần
     gender: 'female',
-    notable: '七杀化气，命中注定与人竞争，大限流年与法网夺冠时间点精准对应',
+    notable: 'Thất Sát hóa khí, mệnh định sẵn phải cạnh tranh với người, Đại hạn Lưu niên tương ứng chính xác với thời điểm đăng quang tại giải Pháp mở rộng',
     notableEn: 'Qi Sha channels a powerful competitive drive, while the major periods and annual cycles closely align with the timing of her French Open victory.',
   },
 ];
 
-/** 按分类获取名人 */
+/** Lấy danh sách người nổi tiếng theo danh mục */
 export function getFamousByCategory(category: FamousPerson['category']): FamousPerson[] {
   return FAMOUS_PERSONS.filter(p => p.category === category);
 }
 
-/** 获取所有分类 */
+/** Danh sách các danh mục người nổi tiếng */
 export const FAMOUS_CATEGORIES: FamousPerson['category'][] = [
-  '商业', '文艺', '科技', '体育',
+  'Thương mại', 'Văn nghệ', 'Khoa học', 'Thể thao',
 ];

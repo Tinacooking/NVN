@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import type { BirthInfo } from '@/lib/ziwei/types';
 import { SHICHEN } from '@/lib/ziwei/constants';
 import { useTheme } from '@/components/ThemeProvider';
-import { PROVINCES } from '@/lib/ziwei/cities';
+import { PROVINCES, findLocation } from '@/lib/ziwei/cities';
 import { formToBirthInfo, formToTrueSolarTime } from '@/lib/ziwei/share';
 import { useAppPreferences } from './AppPreferencesProvider';
 
@@ -19,6 +19,7 @@ export interface BirthFormState {
   province: string;
   city: string;
   longitude: number;
+  utcOffsetMinutes: number;
   gender: 'male' | 'female';
 }
 
@@ -27,13 +28,13 @@ interface BirthFormProps {
   loading?: boolean;
   initialData?: Partial<BirthFormState>;
   onFormSave?: (data: BirthFormState) => void;
-  /** 隐藏内部「立即起盘」按钮（合盘等场景由父级统一触发） */
+  /** Ẩn nút lập lá số nội bộ (trường hợp hợp bàn do cha điều phối) */
   hideSubmit?: boolean;
 }
 
-const SHICHEN_NAMES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+const SHICHEN_NAMES = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
 
-/** 检查日期是否合法 */
+/** Kiểm tra ngày hợp lệ */
 function isValidDate(y: number, m: number, d: number): boolean {
   if (!y || !m || !d) return false;
   const date = new Date(y, m - 1, d);
@@ -55,14 +56,15 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
     unknownTime: initialData?.unknownTime ?? false,
     province: initialData?.province ?? '',
     city: initialData?.city ?? '',
-    longitude: initialData?.longitude ?? 120,
+    longitude: initialData?.longitude ?? 105.8342,
+    utcOffsetMinutes: initialData?.utcOffsetMinutes ?? 420,
     gender: initialData?.gender ?? 'male',
   });
 
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [submitAttempted, setSubmitAttempted] = useState(false);
 
-  // 表单状态变化时实时同步给父级（合盘等场景下父级靠这个收集双方数据）
+  // Đồng bộ form lên component cha theo thời gian thực
   useEffect(() => {
     onFormSave?.({ ...form });
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -78,52 +80,61 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
   const offsetMin = Math.round(solarTime.totalCorrectionMinutes);
   const shichenInfo = SHICHEN[branch];
 
-  // ─── 校验逻辑 ───────────────────────────────────────────
+  // ─── Kiểm tra ───────────────────────────────────────────
   const y = parseInt(form.year) || 0;
   const m = parseInt(form.month) || 0;
   const d = parseInt(form.day) || 0;
 
   const errors = {
-    year: !form.year ? '请选择出生年份'
-      : y < 1900 || y > 2026 ? '年份范围：1900–2026'
+    year: !form.year ? 'Vui lòng chọn năm sinh'
+       : y < 1900 || y > 2026 ? 'Năm sinh: 1900–2026'
       : '',
-    month: !form.month ? '请选择月份' : '',
-    day: !form.day ? '请选择日期'
-      : form.year && form.month && !isValidDate(y, m, d) ? `${m}月没有${d}日`
+    month: !form.month ? 'Vui lòng chọn tháng' : '',
+    day: !form.day ? 'Vui lòng chọn ngày'
+      : form.year && form.month && !isValidDate(y, m, d) ? `Tháng ${m} không có ngày ${d}`
       : '',
   };
   const hasError = Object.values(errors).some(Boolean);
 
-  // ─── 完成度（用于进度条） ────────────────────────────────
+  // ─── Mức hoàn thành (progress) ──────────────────────────
   const steps = [
     !!form.year && !!form.month && !!form.day && !errors.year && !errors.month && !errors.day,
     !!form.province && !!form.city,
     form.unknownTime || (!!form.clockHour && !!form.clockMinute),
-    true, // 性别有默认值
+    true, // giới tính có mặc định
   ];
   const completedSteps = steps.filter(Boolean).length;
 
-  // ─── Summary chip：全部必填完成后显示 ───────────────────
+  // ─── Summary chip： ───────────────────
   const showSummary = steps[0] && steps[2] && !hasError;
   const summaryText = showSummary
     ? [
-        `${y}年${m}月${d}日`,
+        `${d}/${m}/${y}`,
         form.city || (form.province ? form.province : ''),
-        form.unknownTime ? '时辰不详' : `${SHICHEN_NAMES[branch]}时`,
-        form.gender === 'male' ? '男' : '女',
+        form.unknownTime ? 'Giờ không rõ' : `Giờ ${SHICHEN_NAMES[branch]}`,
+        form.gender === 'male' ? 'Nam' : 'Nữ',
       ].filter(Boolean).join(' · ')
     : '';
 
   const handleProvince = (prov: string) => {
-    const provData = PROVINCES.find(p => p.name === prov);
-    const firstCity = provData?.cities[0];
-    setForm({ ...form, province: prov, city: firstCity?.name || '', longitude: firstCity?.longitude ?? 120 });
+    const selected = findLocation(prov);
+    setForm({
+      ...form,
+      province: selected?.province ?? prov,
+      city: selected?.city ?? '',
+      longitude: selected?.longitude ?? form.longitude,
+      utcOffsetMinutes: selected?.utcOffsetMinutes ?? 420,
+    });
   };
 
   const handleCity = (cityName: string) => {
-    const prov = PROVINCES.find(p => p.name === form.province);
-    const cityData = prov?.cities.find(c => c.name === cityName);
-    setForm({ ...form, city: cityName, longitude: cityData?.longitude ?? 120 });
+    const selected = findLocation(form.province, cityName);
+    setForm({
+      ...form,
+      city: selected?.city ?? cityName,
+      longitude: selected?.longitude ?? form.longitude,
+      utcOffsetMinutes: selected?.utcOffsetMinutes ?? 420,
+    });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -132,8 +143,8 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
     setTouched({ year: true, month: true, day: true });
     if (hasError) return;
     onFormSave?.({ ...form });
-    // 统一走 lib/ziwei/share.ts 的转换：它负责晚子时换日（23:00–23:59 按次日排盘）。
-    // 在这里手拼 BirthInfo 会绕过这条规则，使 /chart 与 /heming 对同一份输入排出相差一天的盘。
+    // Dùng chung chuyển đổi từ lib/ziwei/share.ts: xử lý Tý muộn đổi ngày (23:00–23:59 tính ngày hôm sau).
+    // Không tự ghép BirthInfo ở đây để tránh lệch quy tắc Tý muộn giữa /chart và /heming.
     onSubmit(formToBirthInfo(form));
   };
 
@@ -195,12 +206,12 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
       transition={{ duration: 0.35 }}
       style={{ background: bg, border: `1px solid ${border}` }}
     >
-      {/* 标题 */}
+      {/* Tiêu đề */}
       <h3 style={{ color: 'var(--tx-2)', fontSize: '12px', letterSpacing: '0.2em', textAlign: 'center', marginBottom: '18px', fontWeight: 600 }}>
-        {t('NHẬP THÔNG TIN NGÀY GIỜ SINH', '── 输入生辰八字 ──')}
+        {t('NHẬP THÔNG TIN NGÀY GIỜ SINH', 'NHẬP THÔNG TIN NGÀY GIỜ SINH')}
       </h3>
 
-      {/* ── 进度条 ── */}
+      {/* ── Thanh tiến độ ── */}
       <div style={{ display: 'flex', gap: '4px', marginBottom: '20px' }}>
         {steps.map((done, i) => (
           <motion.div
@@ -212,14 +223,14 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
         ))}
       </div>
 
-      {/* ── 姓名 ── */}
+      {/* ── Họ tên ── */}
       <div style={{ marginBottom: '16px' }}>
         <label style={{ display: 'block', fontSize: '12px', color: labelClr, marginBottom: '6px', fontWeight: 500 }}>
-          {t('Họ tên (tuỳ chọn)', '姓名（可选）')}
+          {t('Họ tên (tuỳ chọn)', 'Họ tên (tuỳ chọn)')}
         </label>
         <input
           type="text"
-          placeholder={t('Nhập tên hoặc biệt danh', '请输入姓名')}
+          placeholder={t('Nhập tên hoặc biệt danh', 'Nhập tên hoặc biệt danh')}
           value={form.name}
           onChange={e => setForm({ ...form, name: e.target.value })}
           style={inputStyle}
@@ -228,10 +239,10 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
         />
       </div>
 
-      {/* ── 出生日期 ── */}
+      {/* ── Ngày sinh ── */}
       <div style={{ marginBottom: '16px' }}>
         <label style={{ display: 'block', fontSize: '12px', color: labelClr, marginBottom: '6px', fontWeight: 500 }}>
-          {t('Ngày sinh (Dương lịch)', '出生日期（公历）')}
+          {t('Ngày sinh (Dương lịch)', 'Ngày sinh (Dương lịch)')}
         </label>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px' }}>
           <div>
@@ -241,7 +252,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               style={showErr('year') && errors.year ? errorInputStyle : inputStyle}
               required
             >
-              <option value="">{t('Năm', '年份')}</option>
+              <option value="">{t('Năm', 'Năm')}</option>
               {Array.from({ length: 127 }, (_, i) => 2026 - i).map(yr => (
                 <option key={yr} value={String(yr)}>{yr}</option>
               ))}
@@ -255,9 +266,9 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               style={showErr('month') && errors.month ? errorInputStyle : inputStyle}
               required
             >
-              <option value="">{t('Tháng', '月份')}</option>
+              <option value="">{t('Tháng', 'Tháng')}</option>
               {Array.from({ length: 12 }, (_, i) => i + 1).map(mo => (
-                <option key={mo} value={String(mo)}>{mo} 月</option>
+                <option key={mo} value={String(mo)}>{mo} tháng</option>
               ))}
             </select>
             <FieldError msg={showErr('month') ? errors.month : ''} />
@@ -269,9 +280,9 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               style={showErr('day') && errors.day ? errorInputStyle : inputStyle}
               required
             >
-              <option value="">{t('Ngày', '日期')}</option>
+              <option value="">{t('Ngày', 'Ngày')}</option>
               {Array.from({ length: 31 }, (_, i) => i + 1).map(dy => (
-                <option key={dy} value={String(dy)}>{dy} 日</option>
+                <option key={dy} value={String(dy)}>{dy} ngày</option>
               ))}
             </select>
             <FieldError msg={showErr('day') ? errors.day : ''} />
@@ -279,10 +290,10 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
         </div>
       </div>
 
-      {/* ── 出生地点 ── */}
+      {/* ── Nơi sinh ── */}
       <div style={{ marginBottom: '16px' }}>
         <label style={{ display: 'block', fontSize: '12px', color: labelClr, marginBottom: '6px', fontWeight: 500 }}>
-          {t('Nơi sinh (hiệu chỉnh Giờ Mặt Trời Thực)', '出生地点（用于真太阳时校正）')}
+          {t('Nơi sinh (hiệu chỉnh Giờ Mặt Trời Thực)', 'Nơi sinh (hiệu chỉnh Giờ Mặt Trời Thực)')}
         </label>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
           <select
@@ -292,7 +303,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
             onFocus={e => { e.target.style.borderColor = focusBorder; }}
             onBlur={e => { e.target.style.borderColor = inputBorder; }}
           >
-            <option value="">{t('Tỉnh / Thành phố', '省份 / 直辖市')}</option>
+            <option value="">{t('Tỉnh / Thành phố', 'Tỉnh / Thành phố')}</option>
             {PROVINCES.map(p => (
               <option key={p.name} value={p.name}>{p.name}</option>
             ))}
@@ -305,7 +316,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
             onFocus={e => { e.target.style.borderColor = focusBorder; }}
             onBlur={e => { e.target.style.borderColor = inputBorder; }}
           >
-            <option value="">{form.province ? '城市' : '先选省份'}</option>
+            <option value="">{form.province ? t('Khu vực / Thành phố', 'Khu vực / Thành phố') : t('Chọn tỉnh trước', 'Chọn tỉnh trước')}</option>
             {cityList.map(c => (
               <option key={c.name} value={c.name}>{c.name}</option>
             ))}
@@ -320,7 +331,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               exit={{ opacity: 0 }}
               style={{ fontSize: '11px', color: 'var(--tx-2)', marginTop: '5px' }}
             >
-              {form.city || '（请选择城市）'} · 经度 {form.longitude.toFixed(1)}°E · 总时差 {offsetMin > 0 ? '+' : ''}{offsetMin} 分钟{solarTime.dateValid ? '（含均时差）' : ''}
+              {(form.city || form.province) + ` · Kinh độ ${form.longitude.toFixed(2)}°E · Múi giờ UTC+7 · Hiệu chỉnh ${offsetMin > 0 ? '+' : ''}${offsetMin} phút${solarTime.dateValid ? ' (gồm phương trình thời gian)' : ''}`}
             </motion.p>
           ) : (
             <motion.p
@@ -330,16 +341,16 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               exit={{ opacity: 0 }}
               style={{ fontSize: '11px', color: 'var(--tx-3)', marginTop: '5px' }}
             >
-              {t('* Khuyên chọn địa điểm sinh để tự động tính Giờ Mặt Trời Thực.', '* 倪海厦批命用真太阳时，建议填写出生地以自动校正时辰')}
+              {t('* Khuyên chọn địa điểm sinh để tự động tính Giờ Mặt Trời Thực.', '* Khuyên chọn địa điểm sinh để tự động tính Giờ Mặt Trời Thực.')}
             </motion.p>
           )}
         </AnimatePresence>
       </div>
 
-      {/* ── 出生时间 ── */}
+      {/* ── Giờ sinh ── */}
       <div style={{ marginBottom: '16px' }}>
         <label style={{ display: 'block', fontSize: '12px', color: labelClr, marginBottom: '6px', fontWeight: 500 }}>
-          {t('Giờ sinh (Giờ đồng hồ)', '出生时间（北京时间）')}
+          {t('Giờ sinh (Giờ đồng hồ)', 'Giờ sinh (Giờ đồng hồ)')}
         </label>
         <div style={{ borderRadius: '14px', padding: '12px', background: panelBg, border: `1px solid ${panelBorder}`, opacity: form.unknownTime ? 0.45 : 1, pointerEvents: form.unknownTime ? 'none' : 'auto', transition: 'opacity 0.2s' }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
@@ -349,7 +360,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               style={inputStyle}
             >
               {Array.from({ length: 24 }, (_, i) => i).map(h => (
-                <option key={h} value={String(h)}>{h.toString().padStart(2, '0')} 时</option>
+                <option key={h} value={String(h)}>{h.toString().padStart(2, '0')} giờ</option>
               ))}
             </select>
             <select
@@ -358,14 +369,14 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               style={inputStyle}
             >
               {Array.from({ length: 60 }, (_, i) => i).map(min => (
-                <option key={min} value={String(min)}>{min.toString().padStart(2, '0')} 分</option>
+                <option key={min} value={String(min)}>{min.toString().padStart(2, '0')} phút</option>
               ))}
             </select>
           </div>
           <div style={{ textAlign: 'center', padding: '4px 0' }}>
-            <span style={{ fontSize: '11px', color: 'var(--tx-3)' }}>{t('Giờ Mặt Trời Thực → ', '真太阳时 → ')}</span>
+            <span style={{ fontSize: '11px', color: 'var(--tx-3)' }}>{t('Giờ Mặt Trời Thực → ', 'Giờ Mặt Trời Thực → ')}</span>
             <span style={{ fontSize: '15px', color: goldText, fontWeight: 600, letterSpacing: '0.08em' }}>
-              {SHICHEN_NAMES[branch]}时
+              Giờ {SHICHEN_NAMES[branch]}
             </span>
             {shichenInfo && (
               <span style={{ fontSize: '11px', color: 'var(--tx-3)', marginLeft: '4px' }}>
@@ -382,15 +393,15 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
             style={{ width: '14px', height: '14px', borderRadius: '4px', cursor: 'pointer' }}
           />
           <span style={{ fontSize: '11px', color: 'var(--tx-3)' }}>
-            {t('Không rõ giờ sinh (tạm lấy giờ Tý 23:00–01:00)', '不知道出生时间，以子时（23:00–01:00）起盘')}
+            {t('Không rõ giờ sinh (tạm lấy giờ Tý 23:00–01:00)', 'Không rõ giờ sinh (tạm lấy giờ Tý 23:00–01:00)')}
           </span>
         </label>
       </div>
 
-      {/* ── 性别 ── */}
+      {/* ── Giới tính ── */}
       <div style={{ marginBottom: '20px' }}>
         <label style={{ display: 'block', fontSize: '12px', color: labelClr, marginBottom: '6px', fontWeight: 500 }}>
-          {t('Giới tính', '性别')}
+          {t('Giới tính', 'Giới tính')}
         </label>
         <div style={{ display: 'flex', gap: '10px' }}>
           {(['male', 'female'] as const).map(g => {
@@ -415,14 +426,14 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
                   cursor: 'pointer',
                 }}
               >
-                {isMale ? t('♂ Nam', '♂ 男') : t('♀ Nữ', '♀ 女')}
+                {isMale ? t('♂ Nam', '♂ Nam') : t('♀ Nữ', '♀ Nữ')}
               </motion.button>
             );
           })}
         </div>
       </div>
 
-      {/* ── 确认信息 Summary Chip ── */}
+      {/* ── Chip xác nhận ── */}
       <AnimatePresence>
         {showSummary && (
           <motion.div
@@ -449,7 +460,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
         )}
       </AnimatePresence>
 
-      {/* ── 提交按钮 ── */}
+      {/* ── Nút gửi ── */}
       {!hideSubmit && <motion.button
         type="submit"
         disabled={loading}
@@ -474,9 +485,9 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
               style={{ display: 'inline-block', width: '12px', height: '12px', border: '2px solid currentColor', borderTopColor: 'transparent', borderRadius: '50%' }}
             />
-            {t('Đang an sao lập lá số…', '紫微起盘中…')}
+            {t('Đang an sao lập lá số…', 'Đang an sao lập lá số…')}
           </span>
-        ) : t('Lập Lá Số Tử Vi Ngay', '立即起盘 · 解命运密码')}
+        ) : t('Lập Lá Số Tử Vi Ngay', 'Lập Lá Số Tử Vi Ngay')}
       </motion.button>}
     </motion.form>
   );

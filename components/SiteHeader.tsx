@@ -8,11 +8,11 @@ import { useTheme } from './ThemeProvider';
 import { useAppPreferences } from './AppPreferencesProvider';
 
 const NAV_ITEMS = [
-  { href: '/chart', vi: 'Tử Vi Mệnh Bàn', zh: '紫微命盘' },
-  { href: '/heming', vi: 'Hợp Bàn', zh: '合盘分析' },
-  { href: '/xiaoliuren', vi: 'Tiểu Lục Nhâm', zh: '小六壬' },
-  { href: '/shuangzi', vi: 'Mệnh Lý Song Tử', zh: '命理学双子' },
-  { href: '/sanji', vi: 'Tam Kỷ', zh: '三纪' },
+  { href: '/chart', vi: 'Tử Vi Mệnh Bàn', zh: 'Tử Vi Mệnh Bàn' },
+  { href: '/heming', vi: 'Hợp Bàn', zh: 'Hợp Bàn Phân Tích' },
+  { href: '/xiaoliuren', vi: 'Tiểu Lục Nhâm', zh: 'Tiểu Lục Nhâm' },
+  { href: '/tarot', vi: 'Tarot', zh: 'Tarot' },
+  { href: '/astro', vi: 'Astrology', zh: 'Astrology' },
 ];
 
 export default function SiteHeader({ transparent = false }: { transparent?: boolean }) {
@@ -38,7 +38,7 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
     setMenuOpen(false);
   }, [pathname]);
 
-  const editionLabel = edition === 'pro' ? t('Chuyên sâu', '专业版') : t('Tiêu chuẩn', '普通版');
+  const editionLabel = edition === 'pro' ? t('Chuyên sâu', 'Chuyên Nghiệp Bản') : t('Tiêu chuẩn', 'Phổ Thông Bản');
 
   return (
     <header
@@ -64,7 +64,7 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
 
         {/* Zone 2: 5 Clean Single-Line Nav Links (No Academy Hub) */}
         <nav
-          aria-label={t('Điều hướng chính', '主导航')}
+          aria-label={t('Điều hướng chính', 'Chủ Đạo Hàng')}
           className="hidden lg:flex items-center gap-7"
         >
           {NAV_ITEMS.map((item) => {
@@ -96,7 +96,7 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
           {/* 2-Mode Light/Dark Background Switch */}
           <div
             role="group"
-            aria-label={t('Chế độ nền sáng tối', '明暗背景模式')}
+            aria-label={t('Chế độ nền sáng tối', 'Minh Ám Bối Cảnh Mô Thức')}
             className="flex items-center rounded-lg p-0.5 shrink-0"
             style={{
               background: 'var(--bg-1)',
@@ -106,7 +106,7 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
             <button
               type="button"
               onClick={() => setTheme('light')}
-              aria-label={t('Nền sáng', '浅色背景')}
+              aria-label={t('Nền sáng', 'Thiển Sắc Bối Cảnh')}
               aria-pressed={theme === 'light'}
               className="flex items-center gap-1 rounded-md px-2 py-1 text-[11.5px] font-medium transition-colors whitespace-nowrap"
               style={{
@@ -116,12 +116,12 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
               }}
             >
               <Sun size={12} />
-              <span className="hidden sm:inline">{t('Sáng', '浅色')}</span>
+              <span className="hidden sm:inline">{t('Sáng', 'Thiển Sắc')}</span>
             </button>
             <button
               type="button"
               onClick={() => setTheme('dark')}
-              aria-label={t('Nền tối', '深色背景')}
+              aria-label={t('Nền tối', 'Thâm Sắc Bối Cảnh')}
               aria-pressed={theme === 'dark'}
               className="flex items-center gap-1 rounded-md px-2 py-1 text-[11.5px] font-medium transition-colors whitespace-nowrap"
               style={{
@@ -131,7 +131,7 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
               }}
             >
               <Moon size={12} />
-              <span className="hidden sm:inline">{t('Tối', '深色')}</span>
+              <span className="hidden sm:inline">{t('Tối', 'Thâm Sắc')}</span>
             </button>
           </div>
 
@@ -152,7 +152,7 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
                 className="flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-semibold"
                 style={{ background: 'var(--bg-2)', color: 'var(--tx-1)' }}
               >
-                {lang === 'vi' ? 'V' : '中'}
+                {lang === 'vi' ? 'V' : 'H'}
               </span>
               <span>{editionLabel}</span>
               <ChevronDown
@@ -174,7 +174,7 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
               >
                 {/* Edition Switch */}
                 <div className="px-2.5 pt-1.5 pb-1 text-[11px] font-medium" style={{ color: 'var(--tx-3)' }}>
-                  {t('Chế độ hiển thị', '排盘版本')}
+                  {t('Chế độ hiển thị', 'Bài Bàn Bản')}
                 </div>
                 <div className="grid grid-cols-2 gap-1 p-1 rounded-lg mb-2" style={{ background: 'var(--bg-1)' }}>
                   <button
@@ -187,7 +187,7 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
                       boxShadow: edition === 'standard' ? 'var(--sh-xs)' : 'none',
                     }}
                   >
-                    {t('Tiêu chuẩn', '普通版')}
+                    {t('Tiêu chuẩn', 'Phổ Thông Bản')}
                   </button>
                   <button
                     type="button"
@@ -199,18 +199,18 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
                       boxShadow: edition === 'pro' ? 'var(--sh-xs)' : 'none',
                     }}
                   >
-                    {t('Chuyên sâu', '专业版')}
+                    {t('Chuyên sâu', 'Chuyên Nghiệp Bản')}
                   </button>
                 </div>
 
                 {/* Language Switch */}
                 <div className="px-2.5 pt-1.5 pb-1 text-[11px] font-medium" style={{ color: 'var(--tx-3)' }}>
-                  {t('Ngôn ngữ giao diện', '界面语言')}
+                  {t('Ngôn ngữ giao diện', 'Giới Diện Ngôn Ngữ')}
                 </div>
                 <div className="space-y-0.5 mb-2">
                   {([
-                    { key: 'vi', label: 'Tiếng Việt · 越中对照' },
-                    { key: 'zh', label: '简体中文 · 原版' },
+                    { key: 'vi', label: 'Tiếng Việt · Việt Trung Đối Chiếu' },
+                    { key: 'zh', label: 'Giản Thể Trung Văn · Nguyên Bản' },
                   ] as const).map((opt) => (
                     <button
                       key={opt.key}
@@ -234,13 +234,13 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
                   style={{ borderTop: '1px solid var(--bdr)' }}
                 >
                   <span className="text-[12px]" style={{ color: 'var(--tx-2)' }}>
-                    {t('Giao diện', '主题')}
+                    {t('Giao diện', 'Chủ Đề')}
                   </span>
                   <div className="flex items-center gap-1 p-0.5 rounded-lg" style={{ background: 'var(--bg-1)' }}>
                     <button
                       type="button"
                       onClick={() => setTheme('light')}
-                      aria-label={t('Chế độ sáng', '亮色模式')}
+                      aria-label={t('Chế độ sáng', 'Lượng Sắc Mô Thức')}
                       className="flex items-center gap-1 rounded-md px-2 py-1 text-[11.5px] transition-colors"
                       style={{
                         background: theme === 'light' ? 'var(--bg-card)' : 'transparent',
@@ -248,12 +248,12 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
                       }}
                     >
                       <Sun size={12} />
-                      <span>{t('Sáng', '亮')}</span>
+                      <span>{t('Sáng', 'Lượng')}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setTheme('dark')}
-                      aria-label={t('Chế độ tối', '暗色模式')}
+                      aria-label={t('Chế độ tối', 'Ám Sắc Mô Thức')}
                       className="flex items-center gap-1 rounded-md px-2 py-1 text-[11.5px] transition-colors"
                       style={{
                         background: theme === 'dark' ? 'var(--bg-card)' : 'transparent',
@@ -261,22 +261,12 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
                       }}
                     >
                       <Moon size={12} />
-                      <span>{t('Tối', '暗')}</span>
+                      <span>{t('Tối', 'Ám')}</span>
                     </button>
                   </div>
                 </div>
 
-                {/* Classics Library Shortcut */}
-                <div className="pt-1.5 mt-1" style={{ borderTop: '1px solid var(--bdr)' }}>
-                  <Link
-                    href="/library"
-                    className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[12.5px] transition-colors hover:opacity-80"
-                    style={{ color: 'var(--tx-1)' }}
-                  >
-                    <BookOpen size={13} style={{ color: 'var(--ac)' }} />
-                    <span>{t('Thư viện Cổ thư Nguyên điển', '古籍原典库')}</span>
-                  </Link>
-                </div>
+                {/* Academy hubs hidden from UI; routes/data retained with noindex metadata. */}
               </div>
             )}
           </div>
@@ -285,7 +275,7 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            aria-label={t('Mở menu', '打开菜单')}
+            aria-label={t('Mở menu', 'Đả Khai Thái Đơn')}
             className="flex lg:hidden h-9 w-9 items-center justify-center rounded-lg"
             style={{ border: '1px solid var(--bdr)', color: 'var(--tx-0)' }}
           >
@@ -324,16 +314,7 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
                 </Link>
               );
             })}
-            <Link
-              href="/library"
-              className="flex items-center justify-between rounded-lg px-3 py-2.5 text-[14px]"
-              style={{ color: 'var(--tx-2)' }}
-            >
-              <span>{t('Cổ Thư Nguyên Điển', '古籍原典库')}</span>
-              <span className="text-[11px]" style={{ color: 'var(--tx-3)' }}>
-                {lang === 'vi' ? '古籍原典' : 'Classics'}
-              </span>
-            </Link>
+
           </div>
         </div>
       )}

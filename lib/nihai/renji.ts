@@ -1,18 +1,18 @@
 /**
- * 人纪 — 倪海厦中医经典教学体系数据库
+ *  — 
  *
- * 「中知人事」—— 人之纪，是中医经典的体系化教学。
- * 2004-2005年完成，包含五大中医经典课程。
- * 学习顺序：针灸 → 黄帝内经 → 神农本草经 → 伤寒论 → 金匮要略
+ * 「」—— ，。
+ * 2004-2005，。
+ * ： →  →  →  → 
  *
- * 核心理念：
- *   中医是物理医学，从物理的角度分析人的身体。
- *   学成者可从感冒治疗至肝癌。
+ * ：
+ *   ，。
+ *   。
  */
 
 import type { NiModule, AcuExperience, TransNeedling, HantangFormula, ClassicFormula } from './types';
 
-// ─── 人纪模块 ────────────────────────────────────────────
+// ───  ────────────────────────────────────────────
 export const RENJI_MODULES: NiModule[] = [
   {
     id: 'rj-zhenjiu',
@@ -219,7 +219,7 @@ export const RENJI_MODULES: NiModule[] = [
     subtitle: '人纪第四课 · 辨证论治典范',
     description: '张仲景《伤寒论》是中医辨证论治的典范之作，倪师逐条讲解六经辨证体系与经方运用。',
     details: [
-      '《伤寒论》以六经（太阳、阳明、少阳、太阴、少阴、厥阴）辨证为纲，系统阐述外感病的诊治。',
+      '《伤寒论》以六经（Thái Dương、阳明、少阳、Thái Âm、少阴、厥阴）辨证为纲，系统阐述外感病的诊治。',
       '倪师的讲解注重临床实用性，每一条文都结合实际病例说明。',
       '经方（张仲景的方剂）是中医临床的核心武器，倪师强调「经方一剂知，二剂已」的神效。',
       '倪师认为伤寒论不仅治外感，更是治疗一切疾病的方法论基础。',
@@ -229,7 +229,7 @@ export const RENJI_MODULES: NiModule[] = [
       '《伤寒论》（张仲景）',
       '倪海厦《人纪·伤寒论》讲义',
     ],
-    keywords: ['伤寒论', '张仲景', '六经辨证', '经方', '太阳病', '阳明病', '少阳病', '桂枝汤', '麻黄汤'],
+    keywords: ['伤寒论', '张仲景', '六经辨证', '经方', 'Thái Dương病', '阳明病', '少阳病', '桂枝汤', '麻黄汤'],
     icon: '⚕',
     status: 'active',
     order: 4,
@@ -238,13 +238,13 @@ export const RENJI_MODULES: NiModule[] = [
       {
         id: 'rj-sh-01',
         title: '六经辨证总论',
-        subtitle: '太阳阳明少阳太阴少阴厥阴',
+        subtitle: 'Thái Dương阳明少阳Thái Âm少阴厥阴',
         description: '六经辨证是伤寒论的核心框架，将一切外感病按六经归类，指导治疗方向。',
         keyPoints: [
-          '太阳病：恶寒发热，头痛项强——表证',
+          'Thái Dương病：恶寒发热，头痛项强——表证',
           '阳明病：壮热汗出，大渴大烦——里实热证',
           '少阳病：往来寒热，胸胁苦满——半表半里',
-          '太阴病：腹满而吐，食不下——里虚寒证',
+          'Thái Âm病：腹满而吐，食不下——里虚寒证',
           '少阴病：脉微细，但欲寐——阳虚寒化或阴虚热化',
           '厥阴病：消渴，气上撞心——寒热错杂',
         ],
@@ -256,8 +256,8 @@ export const RENJI_MODULES: NiModule[] = [
         subtitle: '桂枝汤、麻黄汤等经典方剂',
         description: '伤寒论中最重要的方剂，每一首方都有明确的适应症和使用条件。',
         keyPoints: [
-          '桂枝汤：调和营卫，太阳中风第一方',
-          '麻黄汤：发汗解表，太阳伤寒第一方',
+          '桂枝汤：调和营卫，Thái Dương中风第一方',
+          '麻黄汤：发汗解表，Thái Dương伤寒第一方',
           '小柴胡汤：和解少阳，柴胡证的主方',
           '白虎汤：清阳明里热',
           '四逆汤：回阳救逆，少阴寒化的主方',
@@ -346,9 +346,9 @@ export const RENJI_MODULES: NiModule[] = [
   },
 ];
 
-// ─── 215条针灸经验穴位（倪师临床精华） ────────────────────
+// ─── 215（） ────────────────────
 export const ACU_EXPERIENCES: AcuExperience[] = [
-  // 01 心·心血管系统
+  // 01 ·
   { id: 1, condition: '冠心病', acupoints: '关元、巨阙、少府、涌泉、公孙', category: '心血管' },
   { id: 2, condition: '心脏肥大', acupoints: '巨阙、少府、神门、劳宫、关元、公孙、内关、天突', category: '心血管' },
   { id: 3, condition: '心绞痛', acupoints: '厉兑、人中、十宣（放血）、涌泉、百会（放血）', category: '心血管' },
@@ -356,14 +356,14 @@ export const ACU_EXPERIENCES: AcuExperience[] = [
   { id: 5, condition: '心律不齐', acupoints: '关元、太渊', category: '心血管' },
   { id: 6, condition: '心悸', acupoints: '神门、少府、关元', category: '心血管' },
   { id: 7, condition: '心脏痛', acupoints: '公孙、内关、巨阙、关元、天突、厉兑', category: '心血管' },
-  // 02 肝胆系统
+  // 02 
   { id: 8, condition: '肝病', acupoints: '肝关、行间', category: '肝胆' },
   { id: 9, condition: '肝炎', acupoints: '行间', category: '肝胆' },
   { id: 10, condition: '肝硬化', acupoints: '肝俞、行间', category: '肝胆' },
   { id: 11, condition: '肝硬化腹水', acupoints: '水分、水道、肝关', category: '肝胆' },
   { id: 12, condition: '黄疸', acupoints: '脊中、行间', category: '肝胆' },
   { id: 13, condition: '胆结石', acupoints: '肝俞、胆俞、阳陵泉正下约一寸处（胆石点）', category: '肝胆' },
-  // 03 脾胃消化系统
+  // 03 
   { id: 14, condition: '胃病胃痛', acupoints: '中脘（梅花灸）、关元、天枢、公孙、内关', category: '脾胃' },
   { id: 15, condition: '胃癌', acupoints: '膺窗、鱼际、足三里、天溪、痞根、地五会', category: '脾胃' },
   { id: 16, condition: '腹痛', acupoints: '三阴交、公孙、关元、中极、肠关', category: '脾胃' },
@@ -381,7 +381,7 @@ export const ACU_EXPERIENCES: AcuExperience[] = [
   { id: 28, condition: '阑尾炎', acupoints: '阑尾、天枢、中脘、关元、足三里、肘尖（灸）', category: '脾胃' },
   { id: 29, condition: '疝气', acupoints: '隐白、肝俞、大敦（对侧）、行间', category: '脾胃' },
   { id: 30, condition: '水肿', acupoints: '水分、三阴交、地机、阴陵泉、水道', category: '脾胃' },
-  // 04 肺·呼吸系统
+  // 04 ·
   { id: 31, condition: '肺癌', acupoints: '中府、云门、孔最、公孙、内关', category: '肺系' },
   { id: 32, condition: '气喘', acupoints: '膻中、中府、云门、孔最、公孙、内关', category: '肺系' },
   { id: 33, condition: '咳嗽', acupoints: '太渊、灵墟、俞府、彧中', category: '肺系' },
@@ -391,7 +391,7 @@ export const ACU_EXPERIENCES: AcuExperience[] = [
   { id: 37, condition: '胸中瘀血', acupoints: '巨骨', category: '肺系' },
   { id: 38, condition: '肺结核', acupoints: '肺俞、胆俞、膈俞', category: '肺系' },
   { id: 39, condition: '肺积水', acupoints: '膈俞、膻中、鸠尾、阳谷、后溪、照海、水分、水道、大包', category: '肺系' },
-  // 05 肾·泌尿系统
+  // 05 ·
   { id: 40, condition: '肾虚', acupoints: '肾俞、京门、命门', category: '肾系' },
   { id: 41, condition: '遗精', acupoints: '三阴交（灸）、横骨', category: '肾系' },
   { id: 42, condition: '前列腺肥大', acupoints: '阴陵泉、关元、足三里', category: '肾系' },
@@ -405,7 +405,7 @@ export const ACU_EXPERIENCES: AcuExperience[] = [
   { id: 50, condition: '尿频', acupoints: '中极、关元、阴陵泉', category: '肾系' },
   { id: 51, condition: '尿失禁', acupoints: '阴陵泉', category: '肾系' },
   { id: 52, condition: '肾结石', acupoints: '肾俞、京门、命门、交信和太溪之间（肾石点）', category: '肾系' },
-  // 06 妇科·儿科
+  // 06 ·
   { id: 53, condition: '痛经', acupoints: '关元（灸）、中极（灸）、三阴交、血海', category: '妇科' },
   { id: 54, condition: '月经过少', acupoints: '血海（血海下一寸针）', category: '妇科' },
   { id: 55, condition: '月经过多', acupoints: '隐白、行间', category: '妇科' },
@@ -429,7 +429,7 @@ export const ACU_EXPERIENCES: AcuExperience[] = [
   { id: 73, condition: '乳腺小叶增生', acupoints: '上巨虚、天溪、地五会', category: '妇科' },
   { id: 74, condition: '乳房纤维瘤', acupoints: '天溪、地五会', category: '妇科' },
   { id: 75, condition: '乳腺癌', acupoints: '肩井、膺窗、鱼际、足三里、天溪、痞根、地五会', category: '妇科' },
-  // 07 神志·神经
+  // 07 ·
   { id: 76, condition: '脑血栓', acupoints: '百会', category: '神志', note: '无昏迷时用' },
   { id: 77, condition: '中风', acupoints: '百会、风府', category: '神志' },
   { id: 78, condition: '中风中经络', acupoints: '风市、阳陵泉、阴陵泉、悬钟、三阴交', category: '神志' },
@@ -443,7 +443,7 @@ export const ACU_EXPERIENCES: AcuExperience[] = [
   { id: 86, condition: '肋间神经痛', acupoints: '肝关', category: '神志' },
   { id: 87, condition: '癫狂', acupoints: '筋缩', category: '神志' },
   { id: 88, condition: '脑瘤', acupoints: '百会、涌泉', category: '神志' },
-  // 08 伤痛外科
+  // 08 
   { id: 89, condition: '颈椎病', acupoints: '昆仑、后溪、申脉', category: '伤科' },
   { id: 90, condition: '头项强重', acupoints: '后溪、申脉、大杼、昆仑', category: '伤科' },
   { id: 91, condition: '落枕', acupoints: '手三里', category: '伤科' },
@@ -456,18 +456,18 @@ export const ACU_EXPERIENCES: AcuExperience[] = [
   { id: 98, condition: '坐骨神经痛', acupoints: '环跳、阳陵泉、委中、悬钟', category: '伤科' },
   { id: 99, condition: '膝痛', acupoints: '风市、阴市、膝阳关透曲泉', category: '伤科' },
   { id: 100, condition: '脚扭伤', acupoints: '商丘透丘墟', category: '伤科', note: '一针见效' },
-  // 09 五官科
+  // 09 
   { id: 101, condition: '头痛（前额）', acupoints: '合谷、阳白', category: '五官' },
-  { id: 102, condition: '头痛（偏头）', acupoints: '太阳透率谷、丝竹空（放血）', category: '五官' },
+  { id: 102, condition: '头痛（偏头）', acupoints: 'Thái Dương透率谷、丝竹空（放血）', category: '五官' },
   { id: 103, condition: '头痛（后脑）', acupoints: '后溪、申脉、昆仑', category: '五官' },
   { id: 104, condition: '头痛（头顶）', acupoints: '陷谷透涌泉', category: '五官' },
-  { id: 105, condition: '面瘫', acupoints: '阳白透鱼腰、地仓透颊车、丝竹空透太阳', category: '五官' },
+  { id: 105, condition: '面瘫', acupoints: '阳白透鱼腰、地仓透颊车、丝竹空透Thái Dương', category: '五官' },
   { id: 106, condition: '白内障', acupoints: '阳白透鱼腰、睛明、球后、承泣、养老', category: '五官' },
   { id: 107, condition: '近视眼', acupoints: '阳白透鱼腰、翳风、丘墟', category: '五官' },
   { id: 108, condition: '色盲', acupoints: '臂臑透肩髃、复溜、睛明、光明', category: '五官' },
   { id: 109, condition: '耳鸣', acupoints: '耳门、听宫、听会、肾俞、翳风', category: '五官' },
   { id: 110, condition: '牙痛', acupoints: '合谷、颊车、下关', category: '五官' },
-  // 10 其他
+  // 10 
   { id: 111, condition: '戒烟', acupoints: '列缺透阳溪、筑宾、合谷、肺俞', category: '其他' },
   { id: 112, condition: '盗汗', acupoints: '神门透阴郄、内关', category: '其他' },
   { id: 113, condition: '狐臭', acupoints: '肩髃透极泉', category: '其他' },
@@ -480,7 +480,7 @@ export const ACU_EXPERIENCES: AcuExperience[] = [
   { id: 120, condition: '感冒', acupoints: '风池、风府、大椎、合谷', category: '其他' },
 ];
 
-// ─── 31条透针透穴法 ────────────────────────────────────────
+// ─── 31 ────────────────────────────────────────
 export const TRANS_NEEDLING: TransNeedling[] = [
   { id: 1, combo: '中府透云门', indication: '咳嗽、气喘、哮喘、肺癌', supporting: '孔最、公孙、内关', source: '倪海厦' },
   { id: 2, combo: '阳陵泉透阴陵泉', indication: '中风、中经络、雷诺氏病', supporting: '内关、水沟、三阴交、极泉', source: '孙培荣/周左宇/倪海厦' },
@@ -502,9 +502,9 @@ export const TRANS_NEEDLING: TransNeedling[] = [
   { id: 18, combo: '大陵透足根点', indication: '脚跟痛', supporting: '承山、仆参、水泉', source: '孙培荣' },
   { id: 19, combo: '膝阳关透曲泉', indication: '曲池少海部位不适', source: '孙培荣/周左宇' },
   { id: 20, combo: '三间透合谷', indication: '皮肤痒', supporting: '筑宾、至阴、屋翳、内庭、曲池、血海', source: '孙培荣' },
-  { id: 21, combo: '阳白透鱼腰+丝竹空透太阳+地仓透颊车', indication: '面瘫、口眼歪斜', supporting: '先健后患', source: '孙培荣/周左宇/倪海厦' },
+  { id: 21, combo: '阳白透鱼腰+丝竹空透Thái Dương+地仓透颊车', indication: '面瘫、口眼歪斜', supporting: '先健后患', source: '孙培荣/周左宇/倪海厦' },
   { id: 22, combo: '阳白透鱼腰', indication: '白内障、近视眼', supporting: '睛明、球后、承泣、养老、翳风、丘墟', source: '倪海厦' },
-  { id: 23, combo: '太阳透率谷', indication: '偏头痛', supporting: '对侧合谷麻醉、丝竹空放血、然谷', source: '孙培荣' },
+  { id: 23, combo: 'Thái Dương透率谷', indication: '偏头痛', supporting: '对侧合谷麻醉、丝竹空放血、然谷', source: '孙培荣' },
   { id: 24, combo: '陷谷透涌泉', indication: '百会痛（头顶痛）', source: '孙培荣' },
   { id: 25, combo: '臂臑透肩髃', indication: '色盲、视神经萎缩', supporting: '复溜、睛明、丝竹空、光明', source: '孙培荣/周左宇' },
   { id: 26, combo: '攒竹透鱼腰/丝竹空透鱼腰', indication: '眼睛不闭、眉棱骨痛', supporting: '阳陵泉', source: '孙培荣' },
@@ -515,7 +515,7 @@ export const TRANS_NEEDLING: TransNeedling[] = [
   { id: 31, combo: '肩髃透极泉', indication: '狐臭', source: '倪海厦' },
 ];
 
-// ─── 汉唐100方完整列表 ────────────────────────────────────
+// ─── 100 ────────────────────────────────────
 export const HANTANG_FORMULAS: HantangFormula[] = [
   { id: 1, name: '白带丸', indication: '女性赤白带过多', theory: '乳汁下行变化为月经，肝经主疏泄' },
   { id: 2, name: '退乳丸', indication: '退乳汁，预防乳癌', theory: '乳汁与月经同源' },
@@ -616,22 +616,22 @@ export const HANTANG_FORMULAS: HantangFormula[] = [
   { id: 100, name: '历节丸', indication: '类风湿性关节炎', theory: '源自金匮乌头汤症', ingredients: '生乌头' },
 ];
 
-// ─── 核心经方精选（伤寒论+金匮要略） ──────────────────────
+// ─── （+） ──────────────────────
 export const CLASSIC_FORMULAS: ClassicFormula[] = [
-  { id: 'cf-01', name: '桂枝汤', source: '伤寒论', composition: '桂枝10g、白芍10g、生姜二片、炙甘草10g、红枣十枚', indication: '太阳中风，调和营卫', niUsage: '太阳中风第一方，脉浮缓有汗恶风' },
-  { id: 'cf-02', name: '麻黄汤', source: '伤寒论', composition: '麻黄9g、桂枝6g、杏仁9g、炙甘草3g', indication: '太阳伤寒，发汗解表', niUsage: '脉浮紧无汗恶寒身疼' },
+  { id: 'cf-01', name: '桂枝汤', source: '伤寒论', composition: '桂枝10g、白芍10g、生姜二片、炙甘草10g、红枣十枚', indication: 'Thái Dương中风，调和营卫', niUsage: 'Thái Dương中风第一方，脉浮缓有汗恶风' },
+  { id: 'cf-02', name: '麻黄汤', source: '伤寒论', composition: '麻黄9g、桂枝6g、杏仁9g、炙甘草3g', indication: 'Thái Dương伤寒，发汗解表', niUsage: '脉浮紧无汗恶寒身疼' },
   { id: 'cf-03', name: '小柴胡汤', source: '伤寒论', composition: '柴胡24g、黄芩9g、半夏9g、生姜9g、人参9g、甘草6g、大枣12枚', indication: '和解少阳', niUsage: '往来寒热胸胁苦满' },
   { id: 'cf-04', name: '白虎汤', source: '伤寒论', composition: '石膏50g、知母18g、甘草6g、粳米一合', indication: '清阳明里热', niUsage: '壮热汗出大渴大烦' },
   { id: 'cf-05', name: '四逆汤', source: '伤寒论', composition: '附子一枚、干姜9g、炙甘草6g', indication: '回阳救逆', niUsage: '少阴寒化主方，四肢厥冷脉微细' },
-  { id: 'cf-06', name: '小青龙汤', source: '伤寒论', composition: '麻黄12g、芍药9g、干姜9g、半夏9g、桂枝6g、炙甘草6g、细辛3g、五味子3g', indication: '表寒里寒伴水饮', niUsage: '外寒内饮咳喘痰多清稀' },
-  { id: 'cf-07', name: '大青龙汤', source: '伤寒论', composition: '麻黄12g、桂枝6g、杏仁6g、石膏如鸡蛋大、甘草6g、生姜9g、大枣12枚', indication: '表实里热', niUsage: '恶寒无汗烦躁' },
-  { id: 'cf-08', name: '葛根汤', source: '伤寒论', composition: '葛根12g、麻黄9g、桂枝6g、芍药6g、甘草6g、生姜9g、大枣12枚', indication: '太阳阳明合病项背强', niUsage: '项背强几几、下利' },
+  { id: 'cf-06', name: '小Thanh Long汤', source: '伤寒论', composition: '麻黄12g、芍药9g、干姜9g、半夏9g、桂枝6g、炙甘草6g、细辛3g、五味子3g', indication: '表寒里寒伴水饮', niUsage: '外寒内饮咳喘痰多清稀' },
+  { id: 'cf-07', name: '大Thanh Long汤', source: '伤寒论', composition: '麻黄12g、桂枝6g、杏仁6g、石膏如鸡蛋大、甘草6g、生姜9g、大枣12枚', indication: '表实里热', niUsage: '恶寒无汗烦躁' },
+  { id: 'cf-08', name: '葛根汤', source: '伤寒论', composition: '葛根12g、麻黄9g、桂枝6g、芍药6g、甘草6g、生姜9g、大枣12枚', indication: 'Thái Dương阳明合病项背强', niUsage: '项背强几几、下利' },
   { id: 'cf-09', name: '真武汤', source: '伤寒论', composition: '附子一枚、茯苓9g、白术6g、芍药9g、生姜9g', indication: '阳虚水泛', niUsage: '心下悸、头眩、身瞤动' },
   { id: 'cf-10', name: '理中汤', source: '伤寒论', composition: '人参9g、白术9g、干姜9g、甘草9g', indication: '中焦虚寒', niUsage: '腹痛吐利、四肢不温' },
   { id: 'cf-11', name: '苓桂术甘汤', source: '金匮', composition: '茯苓12g、桂枝9g、白术6g、甘草6g', indication: '痰饮病基础方', niUsage: '心下逆满气上冲胸头眩' },
   { id: 'cf-12', name: '五苓散', source: '伤寒论', composition: '猪苓9g、泽泻15g、茯苓9g、白术9g、桂枝6g', indication: '水气病', niUsage: '小便不利、渴欲饮水' },
-  { id: 'cf-13', name: '桂枝加葛根汤', source: '伤寒论', composition: '桂枝汤加葛根12g', indication: '太阳中风项背强', niUsage: '项背强几几有汗' },
-  { id: 'cf-14', name: '桂枝加厚朴杏仁汤', source: '伤寒论', composition: '桂枝汤加厚朴、杏仁', indication: '表证兼咳喘', niUsage: '太阳中风兼喘' },
+  { id: 'cf-13', name: '桂枝加葛根汤', source: '伤寒论', composition: '桂枝汤加葛根12g', indication: 'Thái Dương中风项背强', niUsage: '项背强几几有汗' },
+  { id: 'cf-14', name: '桂枝加厚朴杏仁汤', source: '伤寒论', composition: '桂枝汤加厚朴、杏仁', indication: '表证兼咳喘', niUsage: 'Thái Dương中风兼喘' },
   { id: 'cf-15', name: '麻杏甘石汤', source: '伤寒论', composition: '麻黄6g、杏仁9g、甘草6g、石膏24g', indication: '发汗后咳喘热盛', niUsage: '汗出而喘' },
   { id: 'cf-16', name: '大承气汤', source: '伤寒论', composition: '大黄12g、芒硝9g、厚朴15g、枳实12g', indication: '阳明腑实证', niUsage: '痞满燥实四证俱全' },
   { id: 'cf-17', name: '小承气汤', source: '伤寒论', composition: '大黄12g、厚朴6g、枳实9g', indication: '阳明腑实轻证', niUsage: '痞满不燥实' },
@@ -645,7 +645,7 @@ export const CLASSIC_FORMULAS: ClassicFormula[] = [
   { id: 'cf-25', name: '小建中汤', source: '伤寒论', composition: '桂枝9g、芍药18g、甘草6g、生姜9g、大枣12枚、饴糖30g', indication: '中焦虚寒腹痛', niUsage: '腹中急痛、虚劳' },
 ];
 
-// ─── 统计 ────────────────────────────────────────────────
+// ───  ────────────────────────────────────────────────
 export const RENJI_STATS = {
   totalModules: RENJI_MODULES.length,
   totalChapters: RENJI_MODULES.reduce((sum, m) => sum + m.chapters.length, 0),

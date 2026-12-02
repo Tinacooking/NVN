@@ -28,14 +28,14 @@ const GALLERY_FEATURES: GalleryFeature[] = [
     id: 'ziwei',
     index: '01',
     href: '/chart',
-    titleZh: '紫微命盘',
+    titleZh: 'Tử Vi Mệnh Bàn',
     titleVi: 'Tử Vi Mệnh Bàn',
-    disciplineZh: '易经 · 倪师体系',
+    disciplineZh: 'Dịch Kinh · Hệ Nghê Sư',
     disciplineVi: 'Kinh Dịch · Hệ Nghê Hải Hạ',
-    rightCaptionZh: '排盘与命格解读',
+    rightCaptionZh: 'Lập bàn & luận giải mệnh cách',
     rightCaptionVi: 'Lập lá số & Luận giải',
     summaryVi: 'Lập lá số 12 cung theo Giờ Mặt Trời Thực, chuyển Bản Mệnh · Đại Hạn · Lưu Niên, 10 tùy chọn lưu phái và nhận diện cách cục cổ thư.',
-    summaryZh: '支持真太阳时校正、十类流派切换、本命/大限/流年四化叠加与古籍格局自动识别。',
+    summaryZh: 'Hỗ trợ hiệu chỉnh Chân Thái Dương Thời, chuyển đổi lưu phái, chồng Tứ Hóa Bản Mệnh/Đại Hạn/Lưu Niên và nhận diện cách cục cổ tịch.',
     image: '/images/gallery/ziwei.jpg',
     cropFrame: true,
   },
@@ -43,14 +43,14 @@ const GALLERY_FEATURES: GalleryFeature[] = [
     id: 'heming',
     index: '02',
     href: '/heming',
-    titleZh: '合盘分析',
+    titleZh: 'Phân Tích Hợp Bàn',
     titleVi: 'Hợp Bàn Phân Tích',
-    disciplineZh: '双盘合参 · 缘分推演',
+    disciplineZh: 'Song bàn hợp tham · Duyên phận suy diễn',
     disciplineVi: 'Song bàn hợp tham · Duyên phận',
-    rightCaptionZh: '双人关系合参',
+    rightCaptionZh: 'Song nhân quan hệ hợp tham',
     rightCaptionVi: 'Đối chiếu song bàn',
     summaryVi: 'Đặt hai lá số cạnh nhau để phân tích độ tương hợp cung Mệnh – Phu Thê, Tam Phương hội chiếu và nhịp Đại Hạn đồng hành.',
-    summaryZh: '输入双方生辰即时起盘，对照命宫、夫妻宫星曜呼应与大限同步节奏。',
+    summaryZh: '输入双方生辰即时起盘，对照Mệnh Cung、Phu Thê Cung星曜呼应与大限同步节奏。',
     image: '/images/gallery/heming.jpg',
   },
   {
@@ -69,32 +69,32 @@ const GALLERY_FEATURES: GalleryFeature[] = [
     cropFrame: true,
   },
   {
-    id: 'shuangzi',
+    id: 'tarot',
     index: '04',
-    href: '/shuangzi',
-    titleZh: '命理学双子',
-    titleVi: 'Mệnh Lý Song Tử',
-    disciplineZh: '同辰异命 · 真太阳时',
-    disciplineVi: 'Đồng thần dị mệnh · Giờ Mặt Trời Thực',
-    rightCaptionZh: '经度性别对照',
-    rightCaptionVi: 'So sánh Kinh độ & Giới tính',
-    summaryVi: 'Giải mã vì sao sinh cùng giờ lại khác vận mệnh: đối chiếu chênh lệch kinh độ địa lý, thuận nghịch Đại Hạn Nam/Nữ và Tam Tài Thiên–Địa–Nhân.',
-    summaryZh: '同一钟表时刻跨经度排盘对比、男女大限顺逆对照，直观验证天人地三才差异。',
-    image: '/images/gallery/shuangzi.jpg',
+    href: '/tarot',
+    titleZh: 'Tarot',
+    titleVi: 'Tarot',
+    disciplineZh: 'Trực giác · Biểu tượng · Phản chiếu',
+    disciplineVi: 'Trực giác · Biểu tượng · Phản chiếu',
+    rightCaptionZh: 'Rút bài & luận giải',
+    rightCaptionVi: 'Rút bài & luận giải',
+    summaryVi: 'Rút bài Tarot theo trải bài, xem ý nghĩa xuôi/ngược và nhận luận giải cá nhân hóa theo câu hỏi của bạn với Hybrid AI có fallback.',
+    summaryZh: 'Rút bài Tarot theo trải bài, xem ý nghĩa xuôi/ngược và nhận luận giải cá nhân hóa theo câu hỏi của bạn.',
+    image: '/images/gallery/tarot.jpg',
   },
   {
-    id: 'sanji',
+    id: 'astro',
     index: '05',
-    href: '/sanji',
-    titleZh: '三纪 · 古籍',
-    titleVi: 'Tam Kỷ · Cổ Thư',
-    disciplineZh: '天纪 · 地纪 · 人纪原典',
-    disciplineVi: 'Thiên Kỷ · Địa Kỷ · Nhân Kỷ & Nguyên Điển',
-    rightCaptionZh: '典籍检索阅览',
-    rightCaptionVi: 'Lưu trữ & Tra cứu cổ thư',
-    summaryVi: 'Khám phá tổng quan Tam Kỷ (64 Quẻ Dịch, Kham Dư Phong Thủy, Hán Đường Kinh Phương) cùng kho toàn văn Cốt Tủy Phú, Toàn Tập và Toàn Thư.',
-    summaryZh: '查阅天纪、地纪、人纪体系全貌，并全文检索《骨髓赋》《紫微斗数全集》《全书》。',
-    image: '/images/gallery/sanji.jpg',
+    href: '/astro',
+    titleZh: 'Astrology',
+    titleVi: 'Astrology',
+    disciplineZh: 'Natal Chart · Solar Return',
+    disciplineVi: 'Natal Chart · Solar Return',
+    rightCaptionZh: 'Lập lá số & luận giải',
+    rightCaptionVi: 'Lập lá số & luận giải',
+    summaryVi: 'Tạo Natal chart và Solar Return từ dữ liệu chart thật, xem hành tinh, nhà, góc chiếu và nhận luận giải AI theo dữ liệu.',
+    summaryZh: 'Tạo Natal chart và Solar Return, xem hành tinh, nhà, góc chiếu và nhận luận giải AI theo dữ liệu.',
+    image: '/images/gallery/astro.jpg',
   },
 ];
 
@@ -396,7 +396,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-[1440px] flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12px]" style={{ color: 'var(--tx-3)' }}>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link href="/chart" className="hover:opacity-70 transition-opacity">
-              {t('Tử Vi Mệnh Bàn', '紫微命盘')}
+              {t('Tử Vi Mệnh Bàn', 'Tử Vi命盘')}
             </Link>
             <Link href="/heming" className="hover:opacity-70 transition-opacity">
               {t('Hợp Bàn', '合盘分析')}
@@ -404,14 +404,11 @@ export default function HomePage() {
             <Link href="/xiaoliuren" className="hover:opacity-70 transition-opacity">
               {t('Tiểu Lục Nhâm', '小六壬')}
             </Link>
-            <Link href="/shuangzi" className="hover:opacity-70 transition-opacity">
-              {t('Mệnh Lý Song Tử', '命理学双子')}
+            <Link href="/tarot" className="hover:opacity-70 transition-opacity">
+              {t('Tarot', 'Tarot')}
             </Link>
-            <Link href="/sanji" className="hover:opacity-70 transition-opacity">
-              {t('Tam Kỷ', '三纪')}
-            </Link>
-            <Link href="/library" className="hover:opacity-70 transition-opacity">
-              {t('Cổ Thư Nguyên Điển', '古籍原典')}
+            <Link href="/astro" className="hover:opacity-70 transition-opacity">
+              {t('Astrology', 'Astrology')}
             </Link>
             <Link href="/terms" className="hover:opacity-70 transition-opacity">
               {t('Điều khoản', '免责声明')}
@@ -421,7 +418,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="whitespace-nowrap">
-            © 2026 Nirvaner™ · {t('Hệ thống Tử Vi & Tam Kỷ', '紫微斗数 · 三纪')}
+            © 2026 Nirvaner™ · {t('Hệ thống Tử Vi & Tam Kỷ', 'Tử Vi斗数 · 三纪')}
           </div>
         </div>
       </footer>

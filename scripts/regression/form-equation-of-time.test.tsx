@@ -1,18 +1,18 @@
-/** Web 表单必须计入均时差；固定样例沿用 true-solar-time.ts 的 NOAA 口径。 */
+/** Web ； true-solar-time.ts  NOAA 。 */
 import assert from 'node:assert/strict';
 import * as React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import BirthForm, { type BirthFormState } from '../../components/BirthForm';
 import { formToBirthInfo, formToSearchParams, searchParamsToForm } from '../../lib/ziwei/share';
 
-// 与 palace-minor-stars.test.tsx 一致，兼容 tsx 独立运行时的 classic JSX transform。
+//  palace-minor-stars.test.tsx ， tsx  classic JSX transform。
 Object.assign(globalThis, { React });
 
 function formAt(overrides: Partial<BirthFormState> = {}): BirthFormState {
   return {
     name: '', year: '2000', month: '11', day: '3',
     clockHour: '10', clockMinute: '50', unknownTime: false,
-    province: '测试', city: '测试', longitude: 120, gender: 'male',
+    province: '测试', city: '测试', longitude: 120, utcOffsetMinutes: 420, gender: 'male',
     ...overrides,
   };
 }
@@ -25,21 +25,21 @@ const render = (form: BirthFormState) => renderToStaticMarkup(
 );
 const cases = [
   {
-    label: '正均时差约 +16.36 分钟：10:50 → 11:06，巳时跨入午时',
+    label: '正均时差约 +16.36 分钟：10:50 → 11:06，Giờ Tỵ跨入Giờ Ngọ',
     form: formAt(), expected: { year: 2000, month: 11, day: 3, hour: 6 }, branch: '午', correction: '+16',
   },
   {
-    label: '负均时差约 -14.19 分钟：11:10 → 10:55，午时退回巳时',
+    label: '负均时差约 -14.19 分钟：11:10 → 10:55，Giờ Ngọ退回Giờ Tỵ',
     form: formAt({ month: '2', day: '11', clockHour: '11', clockMinute: '10' }),
     expected: { year: 2000, month: 2, day: 11, hour: 5 }, branch: '巳', correction: '-14',
   },
   {
-    label: '正均时差跨入晚子时，应按现有 next-day 规则换日',
+    label: '正均时差跨入晚Giờ Tý，应按现有 next-day 规则换日',
     form: formAt({ clockHour: '22' }),
     expected: { year: 2000, month: 11, day: 4, hour: 0 }, branch: '子', correction: '+16',
   },
   {
-    label: '负均时差退回亥时，不能按钟表 23 点换日',
+    label: '负均时差退回Giờ Hợi，不能按钟表 23 点换日',
     form: formAt({ month: '2', day: '11', clockHour: '23', clockMinute: '10' }),
     expected: { year: 2000, month: 2, day: 11, hour: 11 }, branch: '亥', correction: '-14',
   },
@@ -49,13 +49,13 @@ const cases = [
     expected: { year: 2000, month: 11, day: 4, hour: 0 }, branch: '子', correction: '+16',
   },
   {
-    label: '负均时差回到前日 23 点，晚子时规则抵消回退',
+    label: '负均时差回到前日 23 点，晚Giờ Tý规则抵消回退',
     form: formAt({ month: '2', day: '11', clockHour: '0', clockMinute: '10' }),
     expected: { year: 2000, month: 2, day: 11, hour: 0 }, branch: '子', correction: '-14',
   },
   {
     label: '经度修正 -80 分钟与均时差叠加：12:10 → 11:06',
-    form: formAt({ longitude: 100, clockHour: '12', clockMinute: '10' }),
+    form: formAt({ longitude: 120, utcOffsetMinutes: 420, clockHour: '12', clockMinute: '10' }),
     expected: { year: 2000, month: 11, day: 3, hour: 6 }, branch: '午', correction: '-64',
   },
 ];
@@ -70,25 +70,25 @@ for (const { label, form, expected, branch, correction } of cases) {
   assert.deepEqual(formToBirthInfo({ ...formAt(), ...restored }), formToBirthInfo(form), `分享链接复现：${label}`);
 }
 
-// 同一钟表时间和经度，仅改变日期也会改变均时差与时辰。
+// ，。
 const winter = formAt({ month: '2', day: '11' });
 assert.equal(formToBirthInfo(winter).hour, 5);
-assert.ok(render(winter).includes('>巳时<'));
-assert.ok(render(formAt()).includes('>午时<'));
+assert.ok(render(winter).includes('>Giờ Tỵ<'));
+assert.ok(render(formAt()).includes('>Giờ Ngọ<'));
 
 const control = formAt({ clockMinute: '20' });
-assert.equal(formToBirthInfo(control).hour, 5, '远离边界的样例仍为巳时');
+assert.equal(formToBirthInfo(control).hour, 5, '远离边界的样例仍为Giờ Tỵ');
 
 const noLocation = formAt({ province: '', city: '' });
 assert.equal(formToBirthInfo(noLocation).hour, 5, '未填出生地不应用均时差');
 assert.equal(formToBirthInfo(noLocation).longitude, undefined);
-assert.ok(render(noLocation).includes('>巳时<'));
+assert.ok(render(noLocation).includes('>Giờ Tỵ<'));
 
 const unknown = formAt({ clockHour: '22', unknownTime: true });
-assert.deepEqual(pick(formToBirthInfo(unknown)), { year: 2000, month: 11, day: 3, hour: 0 }, '时辰不详保持原日期与子时');
-assert.ok(render(unknown).includes('>子时<'));
+assert.deepEqual(pick(formToBirthInfo(unknown)), { year: 2000, month: 11, day: 3, hour: 0 }, '时辰不详保持原日期与Giờ Tý');
+assert.ok(render(unknown).includes('>Giờ Tý<'));
 
-const incomplete = formAt({ year: '', month: '', day: '', longitude: 100, clockHour: '12', clockMinute: '10' });
+const incomplete = formAt({ year: '', month: '', day: '', longitude: 120, utcOffsetMinutes: 420, clockHour: '12', clockMinute: '10' });
 assert.deepEqual(pick(formToBirthInfo(incomplete)), { year: 0, month: 0, day: 0, hour: 5 }, '未填日期时沿用经度修正，不生成无效日期');
 assert.ok(!render(incomplete).includes('NaN'), '未填日期的预览不应出现 NaN');
 

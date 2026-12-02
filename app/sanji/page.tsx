@@ -49,7 +49,7 @@ export default function SanjiPage() {
             <p className="mt-2 text-[13.5px] max-w-2xl" style={{ color: 'var(--tx-2)' }}>
               {t(
                 'Thư mục lưu trữ hệ thống Thiên Kỷ (Tử Vi · Kinh Dịch · Phong Thủy), Địa Kỷ, Nhân Kỷ (Đông Y Kinh Phương) và 3 bộ cổ thư Tử Vi nguyên văn.',
-                '收录倪海厦天纪、地纪、人纪脉络索引，以及《骨髓赋》《紫微斗数全集》《紫微斗数全书》公版原典。',
+                '收录倪海厦天纪、地纪、人纪脉络索引，以及《骨髓赋》《Tử Vi斗数全集》《Tử Vi斗数全书》公版原典。',
               )}
             </p>
           </div>

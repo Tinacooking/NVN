@@ -1,5 +1,5 @@
 /**
- * /library/search?q=xxx — 搜索结果页
+ * /library/search?q=xxx — 
  */
 
 import Link from 'next/link';
@@ -59,7 +59,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                 <div style={{ fontSize: '14px', marginBottom: '6px' }}>暂未在已收录古籍中找到这个关键词</div>
                 <div style={{ fontSize: '11px', color: 'var(--tx-3)', lineHeight: 1.7 }}>
                   我们持续补充内容中。可尝试搜索：<br />
-                  <span style={{ color: 'var(--ac)' }}>七杀朝斗 / 双禄朝垣 / 化忌 / 紫微 / 命宫 / 机月同梁</span>
+                  <span style={{ color: 'var(--ac)' }}>Thất Sát朝斗 / 双禄朝垣 / Hóa Kỵ / Tử Vi / Mệnh Cung / 机月同梁</span>
                 </div>
               </>
             ) : (

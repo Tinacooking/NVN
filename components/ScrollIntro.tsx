@@ -4,26 +4,26 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 interface ScrollIntroProps {
   onComplete: () => void;
-  /** 跳过按钮文案 */
+  /** Nhãn nút bỏ qua */
   skipLabel?: string;
 }
 
-const BEIDOU = ['天枢', '天璇', '天玑', '天权', '玉衡', '开阳', '摇光'];
+const BEIDOU = ['Thiên Khu', 'Thiên Toàn', 'Thiên Cơ', 'Thiên Quyền', 'Ngọc Hành', 'Khai Dương', 'Dao Quang'];
 
-export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: ScrollIntroProps) {
-  // visible：整个 intro 是否在显示
-  // unrolled：卷轴是否已展开（控制内容浮现）
+export default function ScrollIntro({ onComplete, skipLabel = 'Bỏ qua' }: ScrollIntroProps) {
+  // visible: Trạng thái hiển thị intro 
+  // unrolled: Trạng thái đã mở cuốn thư
   const [visible, setVisible] = useState(true);
   const [unrolled, setUnrolled] = useState(false);
 
   useEffect(() => {
-    // 时间序列：
-    // 0.0s        : 卷轴杆在中央，纸卷起来（width: 0）
-    // 0.3-2.0s   : 卷轴往两侧展开（1.7s）
-    // 2.0s        : unrolled = true，内容浮现
-    // 2.0-3.5s   : 内容停留 1.5s 给用户欣赏
-    // 3.5s        : 整体开始淡出
-    // 4.2s        : visible = false，触发 onComplete
+    // Tiến trình thời gian:
+    // 0.0s        : Khởi tạo, cuốn thư đóng (width: 0)
+    // 0.3-2.0s   : Hiệu ứng mở cuốn thư (1.7s)
+    // 2.0s        : unrolled = true, bắt đầu hiện nội dung
+    // 2.0-3.5s   : Thời gian hiển thị nội dung 1.5s 
+    // 3.5s        : Bắt đầu hiệu ứng mờ dần
+    // 4.2s        : visible = false, gọi hàm onComplete
     const t1 = setTimeout(() => setUnrolled(true), 1900);
     const t2 = setTimeout(() => setVisible(false), 3500);
     const t3 = setTimeout(onComplete, 4200);
@@ -35,7 +35,7 @@ export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: Scrol
     setTimeout(onComplete, 700);
   };
 
-  // 卷轴展开缓动：先快后慢（卷轴拉开的物理感）
+  // Đường cong chuyển động: (Mở cuốn thư)
   const easeUnroll = [0.32, 0.72, 0.36, 1.0] as const;
 
   return (
@@ -52,7 +52,7 @@ export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: Scrol
             overflow: 'hidden',
           }}
         >
-          {/* 远景星点装饰 */}
+          {/* Nền trời sao */}
           <div style={{
             position: 'absolute', inset: 0,
             backgroundImage: `
@@ -65,13 +65,13 @@ export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: Scrol
             `,
           }} />
 
-          {/* 卷轴主体（从右往左展开 — 右轴固定、纸向左铺、左轴向左移） */}
+          {/* Khung cuốn thư (Trục phải cố định, trục trái di chuyển) */}
           <div style={{
             position: 'relative',
             width: 'min(90vw, 1080px)',
             height: 'min(60vh, 480px)',
           }}>
-            {/* 宣纸（right 锚定在右轴内侧，width 从 0 → 100% - 左右两轴宽度） */}
+            {/* Thân cuốn thư (Cố định bên phải, chiều rộng từ 0 -> 100%) */}
             <motion.div
               initial={{ width: 0, opacity: 0.92 }}
               animate={{ width: 'calc(100% - 32px)', opacity: 1 }}
@@ -93,7 +93,7 @@ export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: Scrol
                 overflow: 'hidden',
               }}
             >
-              {/* 上下卷边阴影（仿古卷轴的折痕） */}
+              {/* Hiệu ứng bóng đổ viền */}
               <div style={{
                 position: 'absolute', top: 0, left: 0, right: 0, height: '8px',
                 background: 'linear-gradient(180deg, rgba(80,50,20,0.35), transparent)',
@@ -103,7 +103,7 @@ export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: Scrol
                 background: 'linear-gradient(0deg, rgba(80,50,20,0.35), transparent)',
               }} />
 
-              {/* 古纸纹理 */}
+              {/* Hiệu ứng vân giấy */}
               <div style={{
                 position: 'absolute', inset: 0,
                 background: `
@@ -114,7 +114,7 @@ export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: Scrol
                 opacity: 0.7,
               }} />
 
-              {/* 卷轴内容（展开后浮现） */}
+              {/* Nội dung văn bản */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={unrolled ? { opacity: 1, y: 0 } : {}}
@@ -128,7 +128,7 @@ export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: Scrol
                   fontFamily: '"STSong", "Songti SC", "SimSun", serif',
                 }}
               >
-                {/* 顶部装饰：北斗七星名 */}
+                {/* Phụ đề: Bắc Đẩu Thất Tinh */}
                 <div style={{
                   fontSize: 'clamp(10px, 1.1vw, 12px)',
                   color: '#8b5d18',
@@ -141,14 +141,14 @@ export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: Scrol
                   {BEIDOU.join(' · ')}
                 </div>
 
-                {/* 烫金细线 */}
+                {/* Đường kẻ phân cách */}
                 <div style={{
                   width: '60px', height: '1px',
                   background: 'linear-gradient(90deg, transparent, #a87a30, transparent)',
                   marginBottom: 'clamp(16px, 2.5vh, 28px)',
                 }} />
 
-                {/* 大字「紫微命盘」 */}
+                {/* Tiêu đề chính */}
                 <h1 style={{
                   fontSize: 'clamp(48px, 8vw, 110px)',
                   fontWeight: 700,
@@ -159,10 +159,10 @@ export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: Scrol
                   textShadow: '0 1px 0 rgba(255,250,235,0.3)',
                   whiteSpace: 'nowrap',
                 }}>
-                  紫微命盘
+                  Tử Vi Mệnh Bàn
                 </h1>
 
-                {/* 副标 楷体 */}
+                {/* Slogan và Hệ thống học thuật */}
                 <div style={{
                   fontSize: 'clamp(13px, 1.5vw, 18px)',
                   color: '#6b4818',
@@ -172,7 +172,7 @@ export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: Scrol
                   marginBottom: '6px',
                   whiteSpace: 'nowrap',
                 }}>
-                  观 天 之 象 · 察 人 之 命
+                  Quan Thiên Chi Tượng · Sát Nhân Chi Mệnh
                 </div>
                 <div style={{
                   fontSize: 'clamp(11px, 1.2vw, 14px)',
@@ -182,10 +182,10 @@ export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: Scrol
                   whiteSpace: 'nowrap',
                   opacity: 0.85,
                 }}>
-                  倪海厦《天纪》正宗体系
+                  Nghê Hải Hạ 《Thiên Kỷ》 Chính Tông Thể Hệ
                 </div>
 
-                {/* 朱砂方印 */}
+                {/* Con dấu */}
                 <motion.div
                   initial={{ opacity: 0, scale: 0.6, rotate: -15 }}
                   animate={unrolled ? { opacity: 1, scale: 1, rotate: -4 } : {}}
@@ -208,11 +208,11 @@ export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: Scrol
                     fontSize: 'clamp(11px, 1.2vw, 13px)',
                   }}
                 >
-                  <div style={{ display: 'flex', gap: '0' }}><span>王</span><span>多</span></div>
-                  <div style={{ display: 'flex', gap: '0' }}><span>鱼</span><span>印</span></div>
+                  <div style={{ display: 'flex', gap: '0' }}><span>Vương</span><span>Đa</span></div>
+                  <div style={{ display: 'flex', gap: '0' }}><span>Ngư</span><span>Ấn</span></div>
                 </motion.div>
 
-                {/* 底部装饰：八卦 */}
+                {/* Biểu tượng Bát Quái */}
                 <div style={{
                   marginTop: 'clamp(20px, 3vh, 32px)',
                   fontSize: 'clamp(13px, 1.4vw, 16px)',
@@ -226,7 +226,7 @@ export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: Scrol
               </motion.div>
             </motion.div>
 
-            {/* 右卷轴杆（固定不动，是收纳卷轴的母轴） */}
+            {/* Trục cuốn thư bên phải (Cố định) */}
             <div
               style={{
                 position: 'absolute', top: 0, bottom: 0, right: 0,
@@ -237,7 +237,7 @@ export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: Scrol
                 zIndex: 2,
               }}
             >
-              {/* 上端铜玉帽 */}
+              {/* Đầu trục cuốn thư */}
               <div style={{
                 position: 'absolute', top: '-14px', left: '-6px', right: '-6px',
                 height: '20px',
@@ -254,7 +254,7 @@ export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: Scrol
               }} />
             </div>
 
-            {/* 左卷轴杆（从右轴位置出发，向左拉开 — 这是被「拉」的那根） */}
+            {/* Trục cuốn thư bên trái (Di động) */}
             <motion.div
               initial={{ right: '0px' }}
               animate={{ right: 'calc(100% - 32px)' }}
@@ -285,7 +285,7 @@ export default function ScrollIntro({ onComplete, skipLabel = '跳 过' }: Scrol
             </motion.div>
           </div>
 
-          {/* 跳过按钮 */}
+          {/* Nút bỏ qua */}
           <button
             onClick={handleSkip}
             style={{

@@ -1,12 +1,12 @@
 /**
- * 2026-10-20 起：本仓库不出现任何第三方排盘软件的名称或拼音（含对方程序符号），保持中立表述。
- *   扫描全部已跟踪的文本文件；关键字用 Unicode 转义写，本文件自身不含原字。
- *   允许：《紫微斗数全书》与白话里「文章笔墨」义的成语（如「…精通」「主掌…」「纯靠…」「落在…上」）。
+ * 2026-10-20 ：（），。
+ *   ； Unicode ，。
+ *   ：《Tử Vi》「」（「…」「…」「…」「…」）。
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
-const NAME = '\u6587\u58a8'; // 两个汉字的品牌简称
+const NAME = '\u6587\u58a8'; // 
 const BANNED: RegExp[] = [
   new RegExp(NAME),
   /w\u0065nmo/i,
