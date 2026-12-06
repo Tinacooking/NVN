@@ -37,9 +37,13 @@ export async function POST(req: NextRequest) {
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), Number.isFinite(ASTRO_TIMELINE_TIMEOUT_MS) ? ASTRO_TIMELINE_TIMEOUT_MS : 90000);
+    const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET || process.env.VERCEL_PROTECTION_BYPASS;
     const upstream = await fetch(`${astroBase(req)}/v1/timeline/sr`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(bypass ? { 'x-vercel-protection-bypass': bypass, 'x-vercel-set-bypass-cookie': 'true' } : {}),
+      },
       body: JSON.stringify(body),
       signal: controller.signal,
       cache: 'no-store',
@@ -47,7 +51,8 @@ export async function POST(req: NextRequest) {
 
     const data = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
-      return new Response(JSON.stringify({ error: 'Astro timeline service error', detail: data?.detail || data?.error || upstream.statusText }), {
+      const detail = typeof data?.detail === 'string' ? data.detail : (data?.detail?.message || data?.error || upstream.statusText);
+      return new Response(JSON.stringify({ error: 'Astro timeline service error', detail }), {
         status: upstream.status >= 400 ? upstream.status : 502,
         headers: { 'Content-Type': 'application/json' },
       });
