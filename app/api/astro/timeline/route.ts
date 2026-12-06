@@ -1,7 +1,19 @@
 import { NextRequest } from 'next/server';
 
-const ASTRO_SERVICE_URL = process.env.ASTRO_SERVICE_URL || 'http://localhost:8011';
 const ASTRO_TIMELINE_TIMEOUT_MS = Number.parseInt(process.env.ASTRO_TIMELINE_TIMEOUT_MS || '90000', 10);
+
+function astroBase(req: NextRequest) {
+  const env = process.env.ASTRO_SERVICE_URL;
+  if (env) return env.replace(/\/$/, '');
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  const host = req.headers.get('host');
+  if (host) {
+    const proto = req.headers.get('x-forwarded-proto') || 'http';
+    const isLocalDev = /^(localhost|127\.0\.0\.1)(:3000|:3001)?$/.test(host);
+    if (!isLocalDev || process.env.VERCEL) return `${proto}://${host}`;
+  }
+  return 'http://127.0.0.1:8011';
+}
 
 function bad(msg: string, status = 400) {
   return new Response(JSON.stringify({ error: msg }), { status, headers: { 'Content-Type': 'application/json' } });
@@ -25,7 +37,7 @@ export async function POST(req: NextRequest) {
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), Number.isFinite(ASTRO_TIMELINE_TIMEOUT_MS) ? ASTRO_TIMELINE_TIMEOUT_MS : 90000);
-    const upstream = await fetch(`${ASTRO_SERVICE_URL}/v1/timeline/sr`, {
+    const upstream = await fetch(`${astroBase(req)}/v1/timeline/sr`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),

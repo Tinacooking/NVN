@@ -1,7 +1,19 @@
 import { NextRequest } from 'next/server';
 
-const ASTRO_SERVICE_URL = process.env.ASTRO_SERVICE_URL || 'http://localhost:8011';
 const ASTRO_TIMEOUT_MS = Number.parseInt(process.env.ASTRO_TIMEOUT_MS || '30000', 10);
+
+function astroBase(req: NextRequest) {
+  const env = process.env.ASTRO_SERVICE_URL;
+  if (env) return env.replace(/\/$/, '');
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  const host = req.headers.get('host');
+  if (host) {
+    const proto = req.headers.get('x-forwarded-proto') || 'http';
+    const isLocalDev = /^(localhost|127\.0\.0\.1)(:3000|:3001)?$/.test(host);
+    if (!isLocalDev || process.env.VERCEL) return `${proto}://${host}`;
+  }
+  return 'http://127.0.0.1:8011';
+}
 
 function bad(msg: string, status = 400) {
   return new Response(JSON.stringify({ error: msg }), { status, headers: { 'Content-Type': 'application/json' } });
@@ -21,7 +33,7 @@ export async function POST(req: NextRequest) {
     const endpoint = chartType === 'natal' ? '/v1/chart/natal' : '/v1/chart/solar-return';
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), Number.isFinite(ASTRO_TIMEOUT_MS) ? ASTRO_TIMEOUT_MS : 30000);
-    const upstream = await fetch(`${ASTRO_SERVICE_URL}${endpoint}`, {
+    const upstream = await fetch(`${astroBase(req)}${endpoint}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(input),

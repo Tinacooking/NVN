@@ -2,5 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "npm install",
-  "buildCommand": "npm run build"
+  "buildCommand": "npm run build",
+  "functions": {
+    "api/astro_natal.py": { "maxDuration": 60 },
+    "api/astro_solar_return.py": { "maxDuration": 60 },
+    "api/astro_timeline_sr.py": { "maxDuration": 60 }
+  },
+  "rewrites": [
+    { "source": "/health", "destination": "/api/astro_health" },
+    { "source": "/v1/chart/natal", "destination": "/api/astro_natal" },
+    { "source": "/v1/chart/solar-return", "destination": "/api/astro_solar_return" },
+    { "source": "/v1/timeline/sr", "destination": "/api/astro_timeline_sr" }
+  ]
 }
